@@ -160,7 +160,9 @@ fidelity:
     Eqs. (37) and (41) normalized on N >= 1 nodes. Departures from the paper's proofs, each where the
     paper's step is wrong or has a gap: Eq. (11) by Gibbs' inequality (the paper's substitution into
     Eq. (9) meets the constraint only when theta_hat solves Eq. (10)); the merging of communities of
-    Section IV A on one network (the paper infers it from the maximum of Q(B)); the maximum of the
+    Section IV A on one network (the paper infers it from the maximum of Q(B), at sqrt(gamma E),
+    which locates the best merge of the construction into runs of consecutive groups, not the number
+    of groups above which merging raises Q, sqrt(2 gamma E)); the maximum of the
     exact posterior from the corrected Eq. (50) and bounds on the derivative of its Stirling form.
     Every other proof follows the paper's derivation, or the standard one where the paper states a
     result without derivation.

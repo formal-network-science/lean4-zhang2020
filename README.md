@@ -47,7 +47,7 @@ The theorems of the Challenge ([`palomar/Zhang2020/Challenge.lean`](palomar/Zhan
 | Eq. (27) | [`eq27`](Zhang2020/Bayes/Canonical.lean#L67) | the marginal likelihood of the planted partition model, integrated over its parameters |
 | Eqs. (37), (41) | [`eq37_sum`](Zhang2020/Bayes/Microcanonical.lean#L500), [`eq41_sum`](Zhang2020/Bayes/NonUniform.lean#L503) | the nonparametric marginal likelihoods are probability distributions on the multigraphs with `E` edges |
 | Eqs. (15) to (19) | [`logLik_eq_modularity`](Zhang2020/Modularity.lean#L219), [`modularity_equivalence`](Zhang2020/Modularity.lean#L234) | at fixed rates the log-likelihood is `μ E Q_γ` plus a constant; for `λ_in > λ_out` it orders the partitions as the generalized modularity does |
-| Eqs. (48), (49) | [`eq48`](Zhang2020/Resolution/Modularity.lean#L243), [`eq49`](Zhang2020/Resolution/Modularity.lean#L273), [`merge_iff`](Zhang2020/Resolution/Modularity.lean#L348) | the ring of modules has `Q = 1 - B/E - γ/B`, maximal at `√(γE)`; merging pairs of modules raises `Q` exactly when `B² > 2γE` |
+| Eqs. (48), (49) | [`eq48`](Zhang2020/Resolution/Modularity.lean#L243), [`eq49`](Zhang2020/Resolution/Modularity.lean#L273), [`merge_iff`](Zhang2020/Resolution/Modularity.lean#L351) | the ring of modules has `Q = 1 - B/E - γ/B`, maximal at `√(γE)`; merging pairs of modules raises `Q` exactly when `B² > 2γE` |
 | Eq. (52) | [`eq52`](Zhang2020/Resolution/Bayes.lean#L424), [`exact_maximizer`](Zhang2020/Resolution/Bayes.lean#L1053) | the Stirling form of the log-posterior, and the log-posterior up to the term that the paper drops, peak at `B ln N / N → (⟨k⟩ - 2)/2` |
 
 ## What the audit found

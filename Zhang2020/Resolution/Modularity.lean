@@ -342,9 +342,12 @@ theorem modularity_scale (γ κ N : ℝ) (hγ : 0 < γ) (hκ : 0 < κ) (hN : 0 <
 Section IV A, after Eq. (49)): merging consecutive groups in pairs raises the modularity exactly
 when `B > √(2γE)`, that is `B² > 2γE`.
 
-Departure from the paper: the paper infers the merging from the maximum of `Q(B)` of Eq. (49), which
-compares constructions with different numbers of groups and lies at `√(γE)`; the proof compares, on
-one network, the planted partition with the partition that merges consecutive groups in pairs. -/
+Departure from the paper: the paper infers the merging from the maximum of `Q(B)` of Eq. (49), at
+`√(γE)`. For `B` even, `Q(B/2)` is the modularity of the construction merged in pairs
+(`modularity_mergePairs`): that maximum locates the best merge of a construction into runs of
+consecutive groups, not the number of groups above which merging raises `Q`, which is `√(2γE)`. The
+proof compares, on one network, the planted partition with the partition that merges consecutive
+groups in pairs. -/
 theorem merge_iff (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A) (b : Fin N → Fin B) (hB : 3 ≤ B)
     (m : ℕ) (hring : IsRing A b m) (γ : ℝ) :
     modularity γ A b < modularity γ A (mergePairs b) ↔ 2 * γ * numEdges A < (B : ℝ) ^ 2 := by

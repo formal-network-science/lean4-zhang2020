@@ -214,7 +214,7 @@ TeX lines 844-856: printed `Q(A, b) = 1 - B/(2E) - γ/B` and `B* = √(2γE)`. T
 `e_rr = 2(E-B)/B` and `e_r = 2E/B`, so `Q = (1/2E) ∑_r (e_rr - γ e_r²/2E) = 1 - B/E - γ/B`
 ([`eq48`](../../Zhang2020/Resolution/Modularity.lean#L243), [`eq48_printed_ne`](../../Zhang2020/Resolution/Modularity.lean#L257)), maximal at `B* = √(γE)` ([`eq49`](../../Zhang2020/Resolution/Modularity.lean#L273)). This is Fortunato and Barthélemy's
 `Q = 1 - m/L - 1/m` and `m* = √L` (their Eqs. 9 and 10) at `γ = 1`. The printed `√(2γE)` is the
-number of groups above which merging consecutive groups in pairs raises `Q` ([`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L348)), the
+number of groups above which merging consecutive groups in pairs raises `Q` ([`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L351)), the
 threshold of their Eq. 17 and the limit `√(2m)` that Newman (2016) quotes; the claim that follows
 Eq. (49), that communities are merged when `B > B*`, holds with the printed value. The resolution
 scale `N/B* = O(√N)` is the same either way ([`modularity_scale`](../../Zhang2020/Resolution/Modularity.lean#L332)).
@@ -238,7 +238,11 @@ the derivative of its Stirling form `G` to zero. That the maximum of `ln P(A, b)
 `G'` needs an argument, since the error of Eq. (50) is not small (E13). It holds: [`exact_maximizer`](../../Zhang2020/Resolution/Bayes.lean#L1053)
 shows that, for `E = ⌊⟨k⟩N/2⌋` with `⟨k⟩ > 2` and `N` large, `ln P(A, b)` of the construction, up to
 the term that the paper drops (Section 6), under both models, is larger for `B ln N / N` near
-`(⟨k⟩ - 2)/2` than away from it (Section 7).
+`(⟨k⟩ - 2)/2` than away from it (Section 7). Read on one network, this compares partitions: merging
+consecutive groups of a construction with `B` groups in pairs gives the construction with `B/2`
+groups at the same `N` and `E`, and the term that the paper drops depends only on the network
+([`pairMerge_logPosterior`](../../Zhang2020/Resolution/Merge.lean#L184)), so the comparison of the constructions with `B` and `B/2` groups is that
+of the planted partition of one network with its merge in pairs.
 
 ### E15. Eqs. (A2) and (A3): the non-uniform model
 
@@ -306,8 +310,8 @@ standing assumptions of the paper, which makes them more general:
   ([`dcsbmMean`](../../Zhang2020/Model.lean#L56)).
 - Section IV A treats the number of groups `B` as a real variable in `G`, as the paper does. The
   log-posterior of the construction ([`ringLogPosterior`](../../palomar/Zhang2020/Challenge.lean#L236)) leaves out
-  `ln(∏_i k_i! / (∏_{i<j} A_ij! ∏_i A_ii!!))`, which depends on how the edges are placed; the paper
-  drops it as a constant. The construction is any multigraph with the block counts of the ring
+  `ln(∏_i k_i! / (∏_{i<j} A_ij! ∏_i A_ii!!))`, which depends on how the edges are placed; it is the
+  same for all partitions of one network, and the paper drops it as a constant. The construction is any multigraph with the block counts of the ring
   ([`IsRing`](../../palomar/Zhang2020/Challenge.lean#L219)): `Q` and the marginal likelihoods depend only on them.
 - Eq. (52) reads as: for `E = ⟨k⟩N/2`, the critical points and maxima of `G` on `(1, N/2)` have
   `B ln N / N → (⟨k⟩ - 2)/2` ([`eq52`](../../Zhang2020/Resolution/Bayes.lean#L424)); for `E = ⌊⟨k⟩N/2⌋`, so do the maxima of the log-posterior over
@@ -328,12 +332,12 @@ standing assumptions of the paper, which makes them more general:
 | Result | The paper's argument | The formalization's | Why it is necessary | E-item |
 | --- | --- | --- | --- | --- |
 | Eq. (11), [`eq11`](../../Zhang2020/PlantedPartition.lean#L842) | puts the imposed `θ̂` into Eq. (9) | Gibbs' inequality within each group under the constraint | the paper's step is wrong as written | E2 |
-| The merging of communities, [`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L348) | from the maximum of `Q(B)` over constructions with different `B` | compares, on one network, the planted partition with the partition that merges consecutive groups in pairs | the paper's step is wrong: the maximum of `Q(B)` compares different networks, and its location is `√(γE)` | E12 |
+| The merging of communities, [`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L351) | from the maximum of `Q(B)` over constructions with different `B` | compares, on one network, the planted partition with the partition that merges consecutive groups in pairs | the paper's step is wrong: the maximum of `Q(B)`, at `√(γE)`, locates the best merge of a construction into runs of consecutive groups ([`modularity_mergePairs`](../../Zhang2020/Resolution/Merge.lean#L206), for runs of two), not the number of groups above which merging raises `Q`, which is `√(2γE)` | E12 |
 | The location of the maximum of the posterior, [`exact_maximizer`](../../Zhang2020/Resolution/Bayes.lean#L1053) | the root of `G'` | the corrected bound of Eq. (50) at both numbers of groups, and a comparison of `G` with antiderivatives of bounds on `G'`, in three cases (below the window, above it, and `B = N`) | the paper's step has a gap that its own argument cannot fill (E13) | E14 |
 
 Every other proof follows the paper's derivation, or, where the paper states a result without
 derivation (Eqs. (3), (7) to (9), the normalizations), gives the standard one.
-[`docs/Zhang2020/route_differences.tsv`](route_differences.tsv) records the departures of [`eq11`](../../Zhang2020/PlantedPartition.lean#L842) and [`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L348), whose routes
+[`docs/Zhang2020/route_differences.tsv`](route_differences.tsv) records the departures of [`eq11`](../../Zhang2020/PlantedPartition.lean#L842) and [`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L351), whose routes
 differ from the paper's; [`exact_maximizer`](../../Zhang2020/Resolution/Bayes.lean#L1053) uses the results that the paper's derivation of Eq. (52)
 uses, Eqs. (50) and (51), so its route is the paper's. The file also records differences that are
 not departures: the identity `e_in + e_out = E` used throughout, and Eq. (15) used, in Eq. (18) and
@@ -436,7 +440,7 @@ Generated by [`scripts/Audit.lean`](../../scripts/Audit.lean): the results of pr
 | `zhang2020:eq48` | [`Zhang2020.eq48_printed_ne`](../../Zhang2020/Resolution/Modularity.lean#L257) | – |
 | `zhang2020:eq49` | [`Zhang2020.eq49`](../../Zhang2020/Resolution/Modularity.lean#L273) | – |
 | `zhang2020:scale-sqrt-N` | [`Zhang2020.modularity_scale`](../../Zhang2020/Resolution/Modularity.lean#L332) | – |
-| `zhang2020:merge` | [`Zhang2020.merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L348) | – |
+| `zhang2020:merge` | [`Zhang2020.merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L351) | – |
 
 The route check ([`scripts/route_check.py`](../../scripts/route_check.py)) finds every proof using the results that the paper's
 derivation uses, except the differences recorded in [`docs/Zhang2020/route_differences.tsv`](route_differences.tsv), each

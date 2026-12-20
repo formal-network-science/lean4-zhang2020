@@ -63,6 +63,7 @@ import all Zhang2020.PoissonModel
 import all Zhang2020.Resolution.Bayes
 import all Zhang2020.Resolution.Derivative
 import all Zhang2020.Resolution.ExactMaximizer
+import all Zhang2020.Resolution.Merge
 import all Zhang2020.Resolution.Modularity
 import all Zhang2020.Resolution.Sparse
 import all Zhang2020.Resolution.Stirling
