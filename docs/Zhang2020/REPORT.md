@@ -562,9 +562,17 @@ graph-tool's stochastic block models).
 
 ### Open directions
 
-- **The scale of the Bayesian planted partition model beyond the ring.** [`exact_maximizer`](../../Zhang2020/Resolution/Bayes.lean#L1053) locates the
-  maximum of the posterior for the construction of Section IV A. A statement for general sparse
-  networks with planted assortative communities, the number of groups that the posterior prefers as a
+- **The scale of the Bayesian planted partition model beyond the ring.**
+  [`exact_maximizer`](../../Zhang2020/Resolution/Bayes.lean#L1053) locates the maximum of the
+  posterior for the construction of Section IV A. Read on one network
+  ([`pairMerge_logPosterior`](../../Zhang2020/Resolution/Merge.lean#L184)), the same log-posterior
+  also locates where the planted partition of the construction loses to its merge in pairs: at fixed
+  `⟨k⟩ > 2`, for groups below about `ln N/(2a ln 2)` nodes, `a = (⟨k⟩ - 2)/2`, that is `1/(2 ln 2) ≈
+  0.72` times the paper's `N/B*`, where the cycle rank `m - n + 1` of a module falls below about `½
+  log₂(B n (m + 1))` (non-uniform model; by Stirling's formula with explicit remainders; not checked
+  in Lean). Whether the planted partition is then the maximum over all partitions of the network,
+  and not only over merges of consecutive groups, is open. A statement for general sparse networks
+  with planted assortative communities, the number of groups that the posterior prefers as a
   function of `N`, `⟨k⟩` and the mixing, would turn the paper's "no resolution limit" into a theorem
   about the model rather than about one construction. Papamichalis and Ruane (2026, Theorem 4.5 and
   Corollary 4.6) claim a limit of order `√(n/log n)` communities for planted partitions under a
