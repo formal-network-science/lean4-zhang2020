@@ -10,3 +10,7 @@ this repository requires, never the paper's library.
 A source that another repository of the collection already formalizes (lean4-netsci, a hub's
 library, or the repository of a paper) is not formalized again: its statement here is proved from
 that repository's theorem (lean4-netsci, docs/CONVENTIONS.md, Sections 4 and 6).
+
+| Source | Results | Used for |
+| --- | --- | --- |
+| [`Hastings1970/`](Hastings1970) | the Metropolis–Hastings chain: detailed balance, stationarity, convergence | the inference algorithm of Section III B |

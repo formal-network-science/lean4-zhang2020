@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zhang, Peixoto 2020: statistical inference of assortative community structures"
+  description: >-
+    A Lean 4 formalization of Zhang and Peixoto, "Statistical inference of assortative community
+    structures" (Phys. Rev. Research 2, 043271, 2020), which infers assortative communities with a
+    nonparametric Bayesian form of the degree-corrected planted partition model, uniform and
+    non-uniform, compares it with modularity maximization, and argues that it has no resolution
+    limit.
+
+
+    Proved: the Poisson degree-corrected block model as a probability distribution on multigraphs;
+    the planted partition likelihood, its maximum likelihood estimates and expected degrees; the
+    log-likelihood at fixed rates as mu E Q_gamma plus a constant, so that for lambda_in > lambda_out
+    the likelihood and the generalized modularity order the partitions alike; the marginal
+    likelihoods of the uniform and non-uniform models as integrals over the parameters (with the
+    Dirichlet and Gamma integrals), their microcanonical forms, and the normalizations of every
+    prior and marginal; the Metropolis-Hastings sampler; and the resolution limit: the ring of
+    modules has modularity 1 - B/E - gamma/B, maximal at sqrt(gamma E), and the exact log-posterior
+    of the Bayesian model peaks at B ln N / N -> (<k> - 2)/2.
+
+
+    Where the paper is wrong the statements are corrected, with a theorem against the printed
+    version: among others, the modularity of the ring (the paper prints 1 - B/(2E) - gamma/B and
+    sqrt(2 gamma E)), the error of the Stirling form of the posterior, the claim that only uniform
+    partitions give theta* = k/sqrt(2E) by maximum likelihood, the inverse temperature 2 E mu, and
+    the convergence of Metropolis-Hastings for ergodic aperiodic proposals. The empirical results of
+    the paper are not formalized.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["physics.soc-ph", "cs.SI", "math.ST", "stat.ML"]
+  msc2020: ["62H30", "91D30", "05C82", "62F15", "62F10", "60J10", "65C05"]
+
+sources:
+  - title: "Statistical inference of assortative community structures"
+    authors:
+      - "Lizhi Zhang"
+      - "Tiago P. Peixoto"
+    id: "doi:10.1103/PhysRevResearch.2.043271"
+    type: "article"
+    location: "Physical Review Research 2, 043271 (2020); arXiv:2006.14493"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Nonparametric Bayesian inference of the microcanonical stochastic block model"
+    authors:
+      - "Tiago P. Peixoto"
+    id: "doi:10.1103/PhysRevE.95.012317"
+    type: "article"
+    location: "Physical Review E 95, 012317 (2017); arXiv:1610.02703"
+    relationship: "background"
+    note: >-
+      Its partition prior, degree prior and microcanonical likelihood are Eqs. (22), (33) and (29)
+      of the paper. Their normalizations are proved by Peixoto's arguments: the microcanonical one
+      from the fibres of the uniform pairing of half-edges, with the counts of the formalization of
+      King (2004) and Peixoto (2012) in NetworkScience.
+    author_endorsement: "not-contacted"
+  - title: "Monte Carlo sampling methods using Markov chains and their applications"
+    authors:
+      - "W. K. Hastings"
+    id: "doi:10.1093/biomet/57.1.97"
+    type: "article"
+    location: "Biometrika 57, 97-109 (1970)"
+    relationship: "background"
+    note: >-
+      Detailed balance and stationarity of the Metropolis-Hastings chain, by Hastings's argument;
+      its convergence by the convergence theorem for finite irreducible aperiodic chains (Doeblin's
+      argument), under the condition that the reverse of each proposed move can be proposed.
+    author_endorsement: "n/a"
+  - title: "Resolution limit in community detection"
+    authors:
+      - "Santo Fortunato"
+      - "Marc Barthélemy"
+    id: "doi:10.1073/pnas.0605965104"
+    type: "article"
+    location: "PNAS 104, 36-41 (2007)"
+    relationship: "background"
+    note: >-
+      The ring of modules of Section IV A; the paper re-derives its modularity incorrectly, and the
+      formalization states it as in this source.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/formal-network-science/lean4-karrer2011"
+    relationship: "other"
+    note: >-
+      Karrer and Newman (2011), the degree-corrected block model of the paper's Eq. (1), formalized
+      in the same collection; a submission of its own.
+  - id: "https://github.com/formal-network-science/lean4-peixoto2012"
+    relationship: "other"
+    note: >-
+      Peixoto (2012), whose count of the pairings of half-edges with given block counts the
+      normalization of the microcanonical likelihood uses, through NetworkScience; formalized in the
+      same collection; a submission of its own.
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is formalized and proved, with no assumption: its
+    displayed equations (1)-(56), (A1)-(A6) and (B1)-(B8), and the claims of its running text,
+    footnotes and captions. The corrected statements: Eq. (1) ((A_ii/2)! for the printed
+    (A_ii/2)!!), Eq. (19) (with its factor delta), Eq. (29) (e_r! and A_ii!! for e_r!! and A_ii!),
+    Eqs. (A2) and (A3), the hyperparameter lambda_bar = 2<E>/(B(B+1)), theta_i = B/N for the
+    artificial networks, beta = E mu, Eqs. (48) and (49) (Q = 1 - B/E - gamma/B, maximal at
+    sqrt(gamma E)), the error of Eq. (50), and the claim that only uniform partitions give
+    theta* = k/sqrt(2E) (also every partition of zero modularity). Hypotheses that the paper leaves
+    implicit are stated: lambda_in > lambda_out for the equivalence with modularity, the reverse
+    moves for Metropolis-Hastings, e_r = 2E/B for Eq. (47). The maximum of the exact posterior of
+    Section IV A, which the paper takes from its Stirling form, is proved. Not formalized: the
+    numerical and empirical results (Figs. 1-6, Sections IV and V), the costs of the algorithm, the
+    informal remarks, and the claims about other models cited for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code 2.1.353 (VS Code extension)"
+      tool_setup: >-
+        The formalize-math-paper skill, version 4.8.1
+        (https://github.com/vltanh/formalize-math-paper): a main
+        session that wrote the inventory, the statements, the Challenge and the documents, and
+        coordinated sub-agents of the same model: provers working in parallel on parts of the
+        library, an agent that renamed and placed the helper code, and independent reviewers of
+        the statements, of the proofs against the paper, and of the report and its account of the
+        literature.
+      cost:
+        wall_time: "3.7 h elapsed; 5.5 h of sub-agent work"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper
+        skill, as one of the collection's papers on the stochastic block model.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper and its repository; Claude Code with Claude Opus 5.5 wrote the
+    formalization and the documents, with independent agent reviews of the statements, the proofs
+    and the report. No person has reviewed the proofs. See docs/Zhang2020/CREDITS.md in the
+    repository at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Corrections: the statements listed in the scope, each with a theorem against the printed
+    version where the paper is wrong. Readings: nodes Fin N and groups Fin B, a partition a map
+    b : Fin N -> Fin B, surjective when the paper's B(b) is meant; a multigraph its adjacency matrix
+    (symmetric, even diagonal); the prior on theta written with a delta function, a measure that
+    puts (n_r - 1)! times Lebesgue measure on all coordinates of a group but the last; "the maximum
+    likelihood estimate is given by" read as "the printed values maximize the likelihood" or "every
+    maximizer with positive parameters satisfies the printed equations"; "up to additive constants"
+    as an identity with an explicit constant or the existence of one; Eq. (52) as the asymptotic
+    location of the critical points and maxima of the Stirling form and of the exact posterior, with
+    E = floor(<k>N/2); the local move for moves that keep every group nonempty; the marginals of
+    Eqs. (37) and (41) normalized on N >= 1 nodes. Departures from the paper's proofs, each where the
+    paper's step is wrong or has a gap: Eq. (11) by Gibbs' inequality (the paper's substitution into
+    Eq. (9) meets the constraint only when theta_hat solves Eq. (10)); the merging of communities of
+    Section IV A on one network (the paper infers it from the maximum of Q(B)); the maximum of the
+    exact posterior from the corrected Eq. (50) and bounds on the derivative of its Stirling form.
+    Every other proof follows the paper's derivation, or the standard one where the paper states a
+    result without derivation.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 sub-agent: statements against the TeX source"
+    - "Claude Opus 5.5 sub-agent: proofs against the paper's derivations, satisfiability of every statement's hypotheses"
+    - "Claude Opus 5.5 sub-agent: the report's findings and its account of the literature"
+  notes: >-
+    Independent agents checked every statement against the TeX source before the proofs, compared
+    every proof with the paper's derivation after them, and checked the report's findings
+    (recomputed numerically) and its literature against the sources. No person has reviewed the
+    work.
+
+alignment:
+  namespace: "Zhang2020Challenge"
+  statements:
+    - source: "Eq. (1)"
+      lean: "Zhang2020Challenge.eq1_hasSum"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the Poisson degree-corrected block model, with (A_ii/2)! for the printed (A_ii/2)!!, is a probability distribution on multigraphs"
+    - source: "Eq. (24)"
+      lean: "Zhang2020Challenge.eq24_prior"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the prior on theta is a probability measure on the product of the simplices of the groups"
+    - source: "Eq. (27)"
+      lean: "Zhang2020Challenge.eq27"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the marginal likelihood of the planted partition model, integrated over theta and the rates"
+    - source: "Eq. (37)"
+      lean: "Zhang2020Challenge.eq37_sum"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the nonparametric marginal likelihood, without P(E), sums to 1 over the multigraphs with E edges, on N >= 1 nodes"
+    - source: "Eq. (41)"
+      lean: "Zhang2020Challenge.eq41_sum"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the same for the non-uniform model"
+    - source: "Eqs. (15)-(19)"
+      lean: "Zhang2020Challenge.logLik_eq_modularity"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "at fixed rates and theta = k/sqrt(2E), the log-likelihood is mu E Q_gamma plus a constant that does not depend on the partition"
+    - source: "Section II A, the equivalence with modularity"
+      lean: "Zhang2020Challenge.modularity_equivalence"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "for lambda_in > lambda_out, the likelihood and Q_gamma order all partitions alike; the paper leaves the condition implicit"
+    - source: "Eq. (48)"
+      lean: "Zhang2020Challenge.eq48"
+      module: "Zhang2020.Challenge"
+      status: "adapted"
+      note: "corrected: the ring of modules has Q = 1 - B/E - gamma/B (printed 1 - B/(2E) - gamma/B)"
+    - source: "Eq. (49)"
+      lean: "Zhang2020Challenge.eq49"
+      module: "Zhang2020.Challenge"
+      status: "adapted"
+      note: "corrected: the maximum is at sqrt(gamma E) (printed sqrt(2 gamma E))"
+    - source: "Section IV A, the merging of communities"
+      lean: "Zhang2020Challenge.merge_iff"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "merging consecutive modules in pairs raises Q exactly when B^2 > 2 gamma E"
+    - source: "Eq. (52)"
+      lean: "Zhang2020Challenge.eq52"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the critical points and maxima of the Stirling form G on (1, N/2) have B ln N / N -> (kappa - 2)/2"
+    - source: "Eq. (52), for the exact posterior"
+      lean: "Zhang2020Challenge.exact_maximizer"
+      module: "Zhang2020.Challenge"
+      status: "proved"
+      note: "the exact log-posterior of the construction, under both models, is larger near B ln N / N = (kappa - 2)/2 than away from it; the paper gives no argument for this step"
+
+acknowledgements: >-
+  Mathlib; the libraries of the collection formal-network-science (NetworkScience,
+  NetSciCommunityDetection), with the counts of pairings of half-edges from the formalization of
+  Peixoto (2012) and the Dirichlet integral from the formalization of Peixoto (2014).

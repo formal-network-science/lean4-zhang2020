@@ -1,0 +1,64 @@
+# Credits
+
+How this formalization was made, from the run log and the session transcripts.
+
+## Who
+
+- Author and maintainer: The-Anh Vu-Le, who asked for the formalization of the paper, decided that
+  the shared multigraph core of the collection is built in its root library, and that each paper of
+  the collection has a repository of its own.
+- Formalization: Claude Code 2.1.353, in the VS Code extension, with the model Claude Opus 5.5
+  (`claude-opus-5-5`) for the main session and for every sub-agent, in one session.
+- Procedure: the [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill,
+  version 4.8.1.
+- Review: no person has reviewed the proofs. Sub-agents independent of the writers (Claude Opus
+  5.5) checked the statements against the TeX source, compared the proofs with the paper's
+  derivations, and checked the report's findings and its account of the literature against the TeX
+  source and the sources.
+- From the collection's root library, NetworkScience: the Dirichlet integral, from the
+  formalization of Peixoto (2014), and the counts of pairings of half-edges of King (2004) and
+  Peixoto (2012), from the formalization of Peixoto (2012), from which the normalizations of
+  Peixoto (2017) are proved.
+
+## First formalization (2026-12-19)
+
+How it was made:
+
+- The main session read the paper's TeX source (arXiv 2006.14493v3) and compared it with the
+  published version, wrote the inventory of its claims, and checked numerically the claims it found
+  suspect (the counterexample of E5, the formulas of E6 to E15, the witnesses of Section II A).
+- It wrote the definitions, the statements of every section, the Challenge and the Solution. An
+  independent sub-agent checked every statement against the TeX source and recomputed every claimed
+  error; its findings (two statements false in degenerate cases, a claimed error that is not one,
+  claims without a statement) were applied before the baseline commit of the statements.
+- Six sub-agents proved the library in parallel, one per part: Section II with the artificial
+  networks, Section II A with the appendices and Section V, the priors and integrals, the
+  microcanonical formulation and the local move, the Markov chains with Hastings (1970) and the
+  inference algorithm, and the resolution limit. The last found that a statement of the exact
+  maximizer, written by the main session, was false for large windows; it was restated and the same
+  sub-agent proved it.
+- The main session ran the audit of the axioms and the route check, removed the unused hypotheses,
+  and wrote the bridges to the collection's root library; a sub-agent renamed and placed the helper
+  code, merged duplicates, moved general mathematics to [`Zhang2020/Basic/`](../../Zhang2020/Basic) and merged the
+  repository's main branch twice; another proved the normalizations of Peixoto (2017) from the counts
+  of Peixoto (2012). The main session made the Challenge pass Comparator.
+- Independent sub-agents compared the proofs with the paper's derivations, drafted the account of
+  the literature, and checked the report's findings and the literature against the TeX source and
+  the sources; the main session wrote the documents and applied the corrections.
+- The work was done in lean4-sbm, the repository that the collection first gave to its papers on the
+  stochastic block model. When the maintainer gave each paper a repository of its own, the main
+  session moved the formalization to NetworkScience 0.3.0, whose root library took the general
+  modules and the counts of pairings that the papers share, and then to this repository.
+
+Figures, from 2026-12-19 16:18 PST (UTC-8) to the commit that completes [`REPORT.md`](REPORT.md), 20:00 PST, from
+the session transcripts:
+
+- elapsed time: 3.7 h;
+- sub-agents: 12 launched, at most 6 running at once, one resumed; 5.5 h of sub-agent work in all;
+- sub-agents: 1,150 tool calls; tokens 2.09M output, 4.68M input, 275M cache reads;
+- main session: 264 tool calls; tokens 0.56M output, 0.93M input, 152M cache reads;
+- model calls: 263 for the main session and 1,091 for the sub-agents, all to `claude-opus-5-5`.
+
+The figures leave out the work of the other sessions on lean4-sbm (the layout of several
+papers, the formalizations of Peixoto (2012) and Peixoto (2014), the collection's root library), and
+the pauses between the maintainer's messages.

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Zhang2020.Challenge",
+  "solution_module": "Zhang2020.Solution",
+  "theorem_names": [
+    "Zhang2020Challenge.eq1_hasSum",
+    "Zhang2020Challenge.eq24_prior",
+    "Zhang2020Challenge.eq27",
+    "Zhang2020Challenge.eq37_sum",
+    "Zhang2020Challenge.eq41_sum",
+    "Zhang2020Challenge.logLik_eq_modularity",
+    "Zhang2020Challenge.modularity_equivalence",
+    "Zhang2020Challenge.eq48",
+    "Zhang2020Challenge.eq49",
+    "Zhang2020Challenge.merge_iff",
+    "Zhang2020Challenge.eq52",
+    "Zhang2020Challenge.exact_maximizer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,106 @@
+# label	environment	proved	cited statements
+# Written by hand: the paper has no theorem environments, so `route_check.py extract` finds nothing.
+# Every claim is a displayed equation or a sentence of running text. A labelled equation keeps its
+# TeX label, prefixed `zhang2020:`; an unlabelled equation is `zhang2020:eq<N>`, after its number in
+# the published version; a claim in running text has a name of its own. `proved` is 1 when the paper
+# derives the claim, and the cited statements are the claims that its derivation uses as results.
+# Definitions (the model (1), theta_hat (2), the rates (4) and (40), mu and gamma (16), Q (19), the
+# integral (21), the priors and the marginals) have rows of their own and are not cited: the
+# derivations use them as formulas.
+zhang2020:eq:sbm	equation	0	
+zhang2020:eq2	definition	0	
+zhang2020:theta-hat-free	claim	1	
+zhang2020:theta-hat-one	claim	1	
+zhang2020:theta-relative	claim	1	
+zhang2020:eq3	equation	1	
+zhang2020:theta-hat-disappears	claim	1	
+zhang2020:eq4	definition	0	
+zhang2020:assortative	claim	1	
+zhang2020:eq:pp_likelihood	equation	1	
+zhang2020:eq6	equation	0	
+zhang2020:eq:mle_lin	equation	1	
+# Eqs. (8) and (9) are stated with Eq. (7), in one theorem.
+zhang2020:eq:mle_lout	equation	1	zhang2020:eq:pp_likelihood
+zhang2020:eq:mle_theta	equation	1	zhang2020:eq:pp_likelihood
+zhang2020:eq10	equation	1	zhang2020:eq:mle_lin
+zhang2020:uniform-freedom	claim	1	
+zhang2020:eq:mle_theta_alt	equation	1	zhang2020:eq:mle_lin
+zhang2020:eq12	equation	1	
+zhang2020:eq13	equation	1	zhang2020:eq12
+zhang2020:eq14	equation	1	zhang2020:eq12
+zhang2020:degrees-in-expectation	claim	1	zhang2020:eq14
+zhang2020:eq:mu_gamma	definition	0	
+zhang2020:eq15	equation	1	
+zhang2020:eq:q_const	equation	1	
+zhang2020:eq:pre_Q	equation	1	zhang2020:eq15
+zhang2020:eq:Q	definition	0	
+zhang2020:modularity-equivalence	claim	1	zhang2020:eq:pre_Q
+zhang2020:footnote-E	claim	1	zhang2020:eq15
+zhang2020:zhang-moore-statement	claim	1	zhang2020:modularity-equivalence
+zhang2020:obs1-other-theta-hat	claim	1	
+zhang2020:obs1-unconstrained	claim	1	zhang2020:eq:q_const
+zhang2020:obs2-breakdown	claim	1	zhang2020:eq:q_const
+zhang2020:obs2-newman-scheme	claim	1	zhang2020:eq:q_const
+zhang2020:obs2-ml-fixed-point	claim	1	zhang2020:modularity-equivalence
+zhang2020:eqB3	equation	1	
+zhang2020:eqB4	definition	0	
+zhang2020:ml-not-equivalent	claim	0	
+zhang2020:eqB5	equation	1	
+zhang2020:eqB6	definition	0	
+zhang2020:eqB7	equation	1	zhang2020:eqB5
+zhang2020:eq:posterior	equation	0	
+# Eq. (22) is Peixoto 2017's prior ("see Ref. [24] for a derivation").
+zhang2020:eq:bprior	equation	0	
+zhang2020:eq:pp_marginal	definition	0	
+zhang2020:eq24	definition	0	
+zhang2020:eq25	definition	0	
+zhang2020:interpretation	claim	1	zhang2020:assortative
+zhang2020:lambda-bar-mean	claim	0	
+zhang2020:eq:pp_canonical	equation	1	zhang2020:eq:pp_likelihood,zhang2020:eq24
+zhang2020:eq:pp_micro	equation	1	zhang2020:eq:pp_canonical
+# Eqs. (29) and (33) are Peixoto 2017's microcanonical likelihood and degree prior.
+zhang2020:eq29	equation	0	
+zhang2020:eq30	equation	0	
+zhang2020:eq31	equation	0	
+zhang2020:eq33	equation	0	
+zhang2020:micro-exact-degrees	claim	1	
+zhang2020:arbitrary-degrees	claim	1	
+zhang2020:eq34	equation	0	
+zhang2020:eq35	definition	0	
+zhang2020:eq36	definition	0	
+zhang2020:eq37	equation	1	zhang2020:eq29,zhang2020:eq30,zhang2020:eq33,zhang2020:eq34,zhang2020:micro-exact-degrees
+zhang2020:local-move	claim	1	
+zhang2020:eq38	equation	1	zhang2020:arbitrary-degrees
+zhang2020:eq40	definition	0	
+zhang2020:eqA1	equation	1	
+zhang2020:eqA2	equation	1	zhang2020:eqA1,zhang2020:eq24
+zhang2020:eqA3	equation	1	zhang2020:eqA2
+zhang2020:eqA4	equation	0	
+zhang2020:eqA5	definition	0	
+zhang2020:eqA6	definition	0	
+zhang2020:eq:nupp	equation	1	zhang2020:eq29,zhang2020:eq33,zhang2020:eqA4
+zhang2020:PE-cancels	claim	1	zhang2020:eq37,zhang2020:eq:nupp
+zhang2020:eq43	equation	1	
+# The convergence of Metropolis-Hastings is cited (Metropolis et al. 1953, Hastings 1970).
+zhang2020:mcmc-converges	claim	0	
+zhang2020:eq44	equation	0	
+zhang2020:annealing	claim	0	
+zhang2020:artificial-params	claim	1	zhang2020:eq12
+zhang2020:eq45	definition	0	
+zhang2020:beta-choice	claim	1	zhang2020:modularity-equivalence
+zhang2020:eq47	equation	1	zhang2020:eq:q_const
+zhang2020:ring	claim	0	
+zhang2020:eq48	equation	1	zhang2020:ring
+zhang2020:eq49	equation	1	
+zhang2020:merge	claim	1	zhang2020:eq49,zhang2020:ring
+zhang2020:scale-sqrt-N	claim	1	
+zhang2020:eq50	equation	1	zhang2020:ring
+zhang2020:eq51	equation	1	
+zhang2020:eq52	equation	1	zhang2020:eq50,zhang2020:eq51
+# The paper asserts that the uniform model gives the same result, without derivation.
+zhang2020:uniform-same	claim	0	
+zhang2020:scale-ln-N	claim	1	zhang2020:eq52
+zhang2020:sparse-B1	claim	1	zhang2020:eq51
+zhang2020:eq53	equation	1	
+zhang2020:q_r	claim	1	
+zhang2020:eq56	definition	0	

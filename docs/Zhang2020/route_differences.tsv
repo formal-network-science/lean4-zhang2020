@@ -1,0 +1,6 @@
+# label	±other	reason
+*	+zhang2020:eq6	The paper uses e_in + e_out = E, Eq. (6), throughout without citing it.
+zhang2020:eq:mle_theta_alt	-zhang2020:eq:mle_lin	Departure (the paper's step is wrong as written): the paper obtains Eq. (11) by putting the imposed theta_hat into Eq. (9), which gives theta_i = k_i / bracket and meets the constraint only when theta_hat solves Eq. (10); the proof shows that theta* maximizes the likelihood under the constraint, by Gibbs' inequality.
+zhang2020:eq:pre_Q	-zhang2020:eq15	The proof substitutes theta* = k/sqrt(2E) into the identity of Eq. (15) in a form that allows theta_i = 0 at nodes of degree 0, where theta* vanishes; eq15 is its case theta > 0.
+zhang2020:footnote-E	-zhang2020:eq15	As for Eq. (18): the identity of Eq. (15) in the form that allows theta_i = 0 at nodes of degree 0.
+zhang2020:merge	-zhang2020:eq49	Departure (the paper's step is wrong): the paper infers the merging of the communities from the maximum of Q(B) over constructions with different numbers of groups; the proof compares, on one network, the planted partition with the partition that merges consecutive groups in pairs.
