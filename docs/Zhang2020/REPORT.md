@@ -540,8 +540,10 @@ not cite it:
   [Amongero and De Blasi](https://arxiv.org/abs/2506.19576) (arXiv 2025, preprint) enforce
   assortativity through the prior with an unknown number of blocks;
   [Papamichalis and Ruane](https://arxiv.org/abs/2601.02828) (arXiv 2026, preprint) claim evidence
-  thresholds for collapsed block models, among them a resolution limit of order `n/log n` for planted
-  partitions under a conjugate model (their Theorem 4.5), and say that the paper does not quantify
+  thresholds for collapsed block models, among them a resolution limit for planted partitions under a
+  conjugate model: merging the communities in pairs is preferred once their number exceeds a
+  `K_res` of order `√(n/log n)`, that is `ν/log ν` at community size `ν` (their Theorem 4.5 and
+  Corollary 4.6), and say that the paper does not quantify
   the cost of its assortative constraint when the data violate it. Jiang and Tokdar, and Amongero
   and De Blasi, do not cite the paper.
 
@@ -560,9 +562,14 @@ graph-tool's stochastic block models).
   maximum of the posterior for the construction of Section IV A. A statement for general sparse
   networks with planted assortative communities, the number of groups that the posterior prefers as a
   function of `N`, `⟨k⟩` and the mixing, would turn the paper's "no resolution limit" into a theorem
-  about the model rather than about one construction. Papamichalis and Ruane (2026, Theorem 4.5) claim
-  a limit of order `n/log n` for planted partitions under a conjugate model; the degree-corrected,
-  microcanonical model of the paper remains open.
+  about the model rather than about one construction. Papamichalis and Ruane (2026, Theorem 4.5 and
+  Corollary 4.6) claim a limit of order `√(n/log n)` communities for planted partitions under a
+  conjugate model with a parameter for every pair of blocks; the degree-corrected, microcanonical
+  model of the paper remains open.
+- **Random networks.** The paper says that the method cannot find communities in fully random
+  networks (Section III and the Conclusion), since random data cannot be compressed. For which
+  random graphs, and which degree sequences, the one-group partition is the posterior mode of the
+  planted partition model is open.
 - **When maximum likelihood and modularity agree.** [`obs1_iff`](../../Zhang2020/Modularity.lean#L585) characterizes the partitions for which
   the unconstrained fit gives `θ* = k/√(2E)`: uniform ones and those of zero modularity. A
   characterization of the partitions at which the maximum likelihood fit of the planted partition
