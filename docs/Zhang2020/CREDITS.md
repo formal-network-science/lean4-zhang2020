@@ -49,15 +49,21 @@ How it was made:
   stochastic block model. When the maintainer gave each paper a repository of its own, the main
   session moved the formalization to NetworkScience 0.3.0, whose root library took the general
   modules and the counts of pairings that the papers share, and then to this repository.
+- Further sub-agents studied the claims of Sections III and IV A beyond the formalization, and
+  independent sub-agents checked their work. Their checks corrected the report's account of the
+  resolution limit of Papamichalis and Ruane and the reason given for the departure of [`merge_iff`](../../Zhang2020/Resolution/Modularity.lean#L351),
+  and gave the module [`Zhang2020/Resolution/Merge.lean`](../../Zhang2020/Resolution/Merge.lean), adapted from a scratch file of theirs.
 
-Figures, from 2026-12-19 16:18 PST (UTC-8) to the commit that completes [`REPORT.md`](REPORT.md), 20:00 PST, from
-the session transcripts:
+Figures, from the session transcripts:
 
-- elapsed time: 3.7 h;
-- sub-agents: 12 launched, at most 6 running at once, one resumed; 5.5 h of sub-agent work in all;
-- sub-agents: 1,150 tool calls; tokens 2.09M output, 4.68M input, 275M cache reads;
-- main session: 264 tool calls; tokens 0.56M output, 0.93M input, 152M cache reads;
-- model calls: 263 for the main session and 1,091 for the sub-agents, all to `claude-opus-5-5`.
+| | to the commit that completes [`REPORT.md`](REPORT.md) (2026-12-19, 16:18 to 20:00 PST, UTC-8) | the whole session, the move and the further checks included (16:18 to 22:48 PST) |
+| --- | --- | --- |
+| elapsed time | 3.7 h | 6.5 h |
+| sub-agents | 12 launched, at most 6 at once, one resumed | 18 launched, at most 6 at once, one resumed |
+| sub-agent work | 5.5 h; 1,150 tool calls | 10.1 h; 1,808 tool calls |
+| sub-agent tokens | 2.09M output, 4.68M input, 275M cache reads | 3.50M output, 8.11M input, 436M cache reads |
+| main session | 264 tool calls; 0.56M output, 0.93M input, 152M cache reads | 456 tool calls; 0.72M output, 1.35M input, 203M cache reads |
+| model calls, all to `claude-opus-5-5` | 263 main, 1,091 sub-agents | 457 main, 1,680 sub-agents |
 
 The figures leave out the work of the other sessions on lean4-sbm (the layout of several
 papers, the formalizations of Peixoto (2012) and Peixoto (2014), the collection's root library), and

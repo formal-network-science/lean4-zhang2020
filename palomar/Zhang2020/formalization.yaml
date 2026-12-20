@@ -132,7 +132,7 @@ automation:
         the statements, of the proofs against the paper, and of the report and its account of the
         literature.
       cost:
-        wall_time: "3.7 h elapsed; 5.5 h of sub-agent work"
+        wall_time: "6.5 h elapsed; 10.1 h of sub-agent work"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
