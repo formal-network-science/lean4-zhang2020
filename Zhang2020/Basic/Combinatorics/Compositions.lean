@@ -5,9 +5,8 @@ public import Mathlib.Data.Fintype.Pi
 
 /-! # Compositions, and tuples with given sums over the fibers of a map
 
-The tuples `x` supported on a finite set `s` with sum `n` number `C(#s + n - 1, n)` (stars and
-bars, `Finset.card_piAntidiag_nat`). Those on a nonempty finite type `ι` with positive entries,
-the compositions of `n ≥ 1` into `|ι|` parts, number `C(n - 1, |ι| - 1)`
+From stars and bars (`Finset.card_piAntidiag_nat`): the tuples on a nonempty finite type `ι` with
+positive entries, the compositions of `n ≥ 1` into `|ι|` parts, number `C(n - 1, |ι| - 1)`
 (`Finset.card_piAntidiag_univ_filter_pos`). The tuples `x : ι → ℕ` whose sum over each fiber
 `{i | f i = r}` of a map `f : ι → κ` is `m r` number `∏_r C(|f⁻¹ r| + m r - 1, m r)`
 (`Finset.card_filter_sum_fiber_eq`): such a tuple is one tuple with sum `m r` on each fiber. -/
@@ -19,14 +18,6 @@ open Finset
 namespace Finset
 
 variable {ι κ : Type*} [DecidableEq ι]
-
-/-- **Stars and bars**: the tuples `x` supported on `s` with `∑_{i ∈ s} x i = n` number
-`C(#s + n - 1, n)`. -/
-theorem card_piAntidiag_nat (s : Finset ι) (n : ℕ) :
-    #(piAntidiag s n) = (#s + n - 1).choose n := by
-  have h := card_finsuppAntidiag_nat_eq_choose (s := s) n
-  rw [finsuppAntidiag, card_map, card_attach] at h
-  exact h
 
 /-- **Compositions**: the tuples `x : ι → ℕ` with positive entries and sum `n`, the compositions of
 `n ≥ 1` into `|ι| ≥ 1` positive parts, number `C(n - 1, |ι| - 1)`. Subtracting `1` from each entry

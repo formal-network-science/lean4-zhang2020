@@ -103,13 +103,6 @@ theorem sum_blockDegree_eq_sum_degree (A : Fin N → Fin N → ℕ) (b : Fin N �
     ∑ r, blockDegree A b r = ∑ i, degree A i :=
   Finset.sum_fiberwise _ _ _
 
-/-- `∑_r ∑_s e_rs = 2E` for a multigraph. -/
-theorem sum_sum_blockEdges_eq_two_mul_numEdges {A : Fin N → Fin N → ℕ} (hA : IsMultigraph A)
-    (b : Fin N → Fin B) :
-    ∑ r, ∑ s, blockEdges A b r s = 2 * numEdges A := by
-  simp_rw [sum_blockEdges_eq_blockDegree, sum_blockDegree_eq_sum_degree,
-      sum_degree_eq_two_mul_numEdges A hA]
-
 /-- `e_rs ≤ 2E`. -/
 theorem blockEdges_le_two_mul_numEdges {A : Fin N → Fin N → ℕ} (hA : IsMultigraph A)
     (b : Fin N → Fin B)
@@ -133,12 +126,6 @@ theorem sum_sum_ite_eq_two_mul_edgesIn (A : Fin N → Fin N → ℕ) (hA : IsMul
     exact (Finset.even_sum _ fun i _ => hA.2 i).add (even_two_mul _)
   rw [edgesIn, Nat.two_mul_div_two_of_even hev]
 
-/-- `∑_ij A_ij (1 - δ_{b_i,b_j}) = 2 e_out`. -/
-theorem sum_sum_ite_not_eq_two_mul_edgesOut (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A)
-    (b : Fin N → Fin B) :
-    ∑ i, ∑ j, (if b i = b j then 0 else A i j) = 2 * edgesOut A b := by
-  rw [Fin.sum_pairs_symm _ (fun i j => by rw [hA.1 i j]; exact if_congr eq_comm rfl rfl)]
-  simp [edgesOut]
 
 /-- `∑_ij A_ij δ_{b_i,b_j} = 2 (∑_{i<j} A_ij δ_{b_i,b_j} + ∑_i A_ii / 2)` for a multigraph. -/
 private theorem sum_sum_ite_eq_two_mul_sum_lt (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A)

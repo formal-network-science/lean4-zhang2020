@@ -9,8 +9,8 @@ public import Mathlib.Algebra.BigOperators.Field
 
 /-! # Tuples of natural numbers with a given sum
 
-The tuples `x : Fin B → ℕ` with `∑ x = n` are `C(B + n - 1, n)` (stars and bars,
-`Finset.card_piAntidiag_univ_fin`), and the multinomial theorem with unit weights normalizes the
+The tuples `x` supported on a finite set `s` with sum `n` number `C(#s + n - 1, n)` (stars and
+bars, `Finset.card_piAntidiag_nat`), and the multinomial theorem with unit weights normalizes the
 uniform multinomial law: `∑_{∑ x = n} n! / (|s|^n ∏_i x_i!) = 1`
 (`Finset.sum_piAntidiag_factorial_div_eq_one`). A tuple of even numbers sums to twice the sum of
 its halves, and over a set of at most one element the product of the factorials is the factorial of
@@ -20,11 +20,12 @@ the sum. -/
 
 open Finset
 
-/-- The tuples of `n` balls in `B` boxes are `C(B + n - 1, n)` (stars and bars). -/
-theorem Finset.card_piAntidiag_univ_fin (B n : ℕ) :
-    #(piAntidiag (univ : Finset (Fin B)) n) = (B + n - 1).choose n := by
-  have h := card_finsuppAntidiag_nat_eq_choose (s := (univ : Finset (Fin B))) n
-  rw [finsuppAntidiag, card_map, card_attach, card_univ, Fintype.card_fin] at h
+/-- **Stars and bars**: the tuples `x` supported on `s` with `∑_{i ∈ s} x i = n` number
+`C(#s + n - 1, n)`. -/
+theorem Finset.card_piAntidiag_nat {ι : Type*} [DecidableEq ι] (s : Finset ι) (n : ℕ) :
+    #(piAntidiag s n) = (#s + n - 1).choose n := by
+  have h := card_finsuppAntidiag_nat_eq_choose (s := s) n
+  rw [finsuppAntidiag, card_map, card_attach] at h
   exact h
 
 /-- For `d` with even entries, `∑_r d_r = 2 ∑_r d_r / 2`. -/

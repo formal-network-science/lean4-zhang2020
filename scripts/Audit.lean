@@ -229,6 +229,22 @@ meta def solutionResults : List Name :=
    ``Zhang2020Challenge.eq52,
    ``Zhang2020Challenge.exact_maximizer]
 
+/-- The declarations that the documents cite besides the paper's numbered results and the
+Challenge's theorems: the paper's definitions of Eqs. (45) and (56), the bridges to the multigraphs
+of the root library, and the merge of the ring of Section IV A in pairs. -/
+meta def documentedResults : List Name :=
+  [``Zhang2020.modularityPosterior,
+   ``Zhang2020.overlapDistance,
+   ``Zhang2020.adj_ofAdj,
+   ``Zhang2020.degree_eq_degree_ofAdj,
+   ``Zhang2020.numEdges_eq_numEdges_ofAdj,
+   ``Zhang2020.groupSize_eq_blockSize,
+   ``Zhang2020.blockEdges_eq_blockEdges_ofAdj,
+   ``Zhang2020.blockDegree_eq_blockDegree_ofAdj,
+   ``Zhang2020.isRing_mergePairs,
+   ``Zhang2020.modularity_mergePairs,
+   ``Zhang2020.pairMerge_logPosterior]
+
 /-- Lean's standard axioms. -/
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
@@ -338,7 +354,7 @@ elab "#audit" : command => do
     let usesStr := if uses.isEmpty then "–" else ", ".intercalate (uses.map fun u => s!"`{u}`")
     let axStr := ", ".intercalate (axs.toList.map toString)
     rows := rows.push s!"| {label} | `{n}` | {usesStr} | {axStr} |"
-  for n in solutionResults ++ externalResults.map (·.2) do
+  for n in solutionResults ++ externalResults.map (·.2) ++ documentedResults do
     let axs ← liftCoreM <| collectAxioms n
     if axs.any (!standardAxioms.contains ·) then bad := bad.push n
   -- Every declaration of the library, including private and auxiliary ones.

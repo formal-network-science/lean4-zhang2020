@@ -20,11 +20,6 @@ theorem Real.integral_pow_mul_exp_neg_mul_Ioi (n : ℕ) {a : ℝ} (ha : 0 < a) :
   simp only [add_sub_cancel_right, rpow_natCast, Gamma_nat_eq_factorial] at key
   rw [key, hn, rpow_natCast, one_div, inv_pow, inv_mul_eq_div]
 
-/-- The integrand `x^n e^{-a x}` is integrable on `(0, ∞)` for `a > 0`. -/
-theorem Real.integrableOn_pow_mul_exp_neg_mul_Ioi (n : ℕ) {a : ℝ} (ha : 0 < a) :
-    IntegrableOn (fun x : ℝ => x ^ n * exp (-(a * x))) (Ioi 0) :=
-  .of_integral_ne_zero (by rw [Real.integral_pow_mul_exp_neg_mul_Ioi n ha]; positivity)
-
 /-- Against the exponential density of mean `m > 0`, for `a ≥ 0`:
 `∫_0^∞ x^n e^{-a x} e^{-x/m}/m dx = n! / (m (a + 1/m)^{n+1})`. -/
 theorem Real.integral_pow_mul_exp_neg_mul_mul_exp_neg_div_Ioi (n : ℕ) {a m : ℝ} (ha : 0 ≤ a)
@@ -40,14 +35,6 @@ theorem Real.integral_pow_mul_exp_neg_mul_mul_exp_neg_div_Ioi (n : ℕ) {a m : �
   simp_rw [h]
   rw [integral_const_mul, Real.integral_pow_mul_exp_neg_mul_Ioi n hc]
   field_simp
-
-/-- The integrand of `Real.integral_pow_mul_exp_neg_mul_mul_exp_neg_div_Ioi` is integrable on
-`(0, ∞)`. -/
-theorem Real.integrableOn_pow_mul_exp_neg_mul_mul_exp_neg_div_Ioi (n : ℕ) {a m : ℝ} (ha : 0 ≤ a)
-    (hm : 0 < m) :
-    IntegrableOn (fun x : ℝ => x ^ n * exp (-(a * x)) * (exp (-x / m) / m)) (Ioi 0) :=
-  .of_integral_ne_zero (by rw
-      [Real.integral_pow_mul_exp_neg_mul_mul_exp_neg_div_Ioi n ha hm]; positivity)
 
 /-- The exponential density of mean `m > 0` has total mass `1` on `(0, ∞)`. -/
 theorem Real.integral_exp_neg_div_div_Ioi {m : ℝ} (hm : 0 < m) :

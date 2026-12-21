@@ -46,7 +46,7 @@ theorem diagonals_eq_map (B n : ℕ) :
 theorem card_diagonals (B n : ℕ) :
     #((Fintype.piFinset fun _ : Fin B => range (2 * n + 1)).filter
         (fun d => (∀ r, Even (d r)) ∧ ∑ r, d r / 2 = n)) = (B + n - 1).choose n := by
-  rw [diagonals_eq_map, card_map, Finset.card_piAntidiag_univ_fin]
+  rw [diagonals_eq_map, card_map, Finset.card_piAntidiag_nat, card_univ, Fintype.card_fin]
 
 /-- The pairs `r < s` of groups. -/
 abbrev GroupPairs (B : ℕ) : Type :=
@@ -64,7 +64,9 @@ function of the upper triangle is `C(B + e_in - 1, e_in)` times its sum over the
 theorem sum_blockMatrices_eq (B ein eout : ℕ) (g : (GroupPairs B → ℕ) → ℝ) :
     ∑ e ∈ blockMatrices B ein eout, g (fun p => e p.1.1 p.1.2) =
       (B + ein - 1).choose ein * ∑ x ∈ piAntidiag (univ : Finset (GroupPairs B)) eout, g x := by
-  rw [← Finset.card_piAntidiag_univ_fin, ← nsmul_eq_mul, ← sum_const, ← sum_product']
+  rw [show (B + ein - 1).choose ein = #(piAntidiag (univ : Finset (Fin B)) ein) by
+      rw [Finset.card_piAntidiag_nat, card_univ, Fintype.card_fin],
+    ← nsmul_eq_mul, ← sum_const, ← sum_product']
   refine sum_nbij' (fun e => ((fun r => e r r / 2), fun p => e p.1.1 p.1.2))
     (fun hx => assembleBlockMatrix hx.1 hx.2) ?_ ?_ ?_ ?_ (fun _ _ => rfl)
   · intro e he
