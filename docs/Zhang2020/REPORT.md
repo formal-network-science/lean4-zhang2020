@@ -622,7 +622,7 @@ graph-tool's stochastic block models).
   root library's multigraphs would let other papers reuse them.
 - The likelihood of Eq. (1), the prior on `θ` of Eq. (24), the partition prior's count of Eq. (22)
   and the microcanonical likelihood of Eq. (29) are those of NetSciSbm, the library of the family of
-  the stochastic block model ([`dcsbmLikelihood_eq_exp_mul_prod_pow`](../../Zhang2020/PoissonModel.lean#L248), [`thetaPrior_eq_simplexPrior`](../../Zhang2020/Bayes/SimplexPrior.lean#L31),
+  the stochastic block model ([`dcsbmLikelihood_eq_exp_mul_prod_pow`](../../Zhang2020/PoissonModel.lean#L240), [`thetaPrior_eq_simplexPrior`](../../Zhang2020/Bayes/SimplexPrior.lean#L31),
   [`microLikelihood_eq_netSciSbm`](../../Zhang2020/Bayes/Microcanonical.lean#L206)). The normalization of the degree prior, Eq. (33), is proved here.
 - [`Zhang2020/Basic`](../../Zhang2020/Basic) holds general mathematics that Mathlib lacks: the convergence theorem for finite
   Markov chains, the Gamma integral of `x^n e^{-ax}`, Stirling's bounds with explicit remainders, the
