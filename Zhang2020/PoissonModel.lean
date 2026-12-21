@@ -1,6 +1,8 @@
 module
 
 public import Zhang2020.Model
+public import Zhang2020.NetworkCore
+public import NetSciSbm.Likelihood.Poisson
 public import Zhang2020.Basic.Algebra.BigOperators.FinPairsLt
 public import Zhang2020.Basic.Probability.PoissonPMFReal
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
@@ -230,63 +232,24 @@ noncomputable def rateFactor {B : ℕ} (A : Fin N → Fin N → ℕ) (lam : Fin 
     (b : Fin N → Fin B) : ℝ :=
   (∏ i, ∏ j with i < j, lam (b i) (b j) ^ A i j) * ∏ i, lam (b i) (b i) ^ (A i i / 2)
 
-/-- `∏_{i<j} θ_i^{A_ij} θ_j^{A_ij} ∏_i θ_i^{A_ii} = ∏_i θ_i^{k_i}` for a symmetric `A`. -/
-theorem prod_theta_pow_eq_prod_pow_degree (A : Fin N → Fin N → ℕ) (hsymm : ∀ i j, A i j = A j i)
-    (θ : Fin N → ℝ) :
-    (∏ i, ∏ j with i < j, (θ i ^ A i j * θ j ^ A i j)) * ∏ i, θ i ^ A i i =
-      ∏ i, θ i ^ degree A i := by
-  have h := Fin.prod_pairs_split_lt (fun i j => θ i ^ A i j)
-  simp only [Finset.prod_pow_eq_pow_sum] at h
-  rw [show (∏ i, θ i ^ degree A i) = ∏ i, θ i ^ ∑ j, A i j from rfl, h]
-  congr 1
-  refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
-  rw [hsymm j i]
-
 /-- **The factorization of the likelihood of Eq. (1)**: for a multigraph,
 `P(A | λ, θ, b) = e^{-(∑_{i<j} θ_i θ_j λ_{b_i b_j} + ∑_i θ_i² λ_{b_i b_i}/2)} ∏_i θ_i^{k_i}
-  ∏_{i<j} λ_{b_i b_j}^{A_ij} ∏_i λ_{b_i b_i}^{A_ii/2} / (∏_{i<j} A_ij! ∏_i A_ii!!)`. -/
+  ∏_{i<j} λ_{b_i b_j}^{A_ij} ∏_i λ_{b_i b_i}^{A_ii/2} / (∏_{i<j} A_ij! ∏_i A_ii!!)`: on a multigraph,
+`P(A | λ, θ, b)` is the likelihood of the library, `NetSciSbm.poissonLikelihood`, whose
+factorization over the pairs of vertices is `NetSciSbm.poissonLikelihood_eq_exp_mul`. -/
 theorem dcsbmLikelihood_eq_exp_mul_prod_pow {B : ℕ} (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A)
     (lam : Fin B → Fin B → ℝ) (θ : Fin N → ℝ) (b : Fin N → Fin B) :
     dcsbmLikelihood A lam θ b =
       Real.exp (-(∑ i, ∑ j with i < j, θ i * θ j * lam (b i) (b j) +
           ∑ i, θ i ^ 2 * lam (b i) (b i) / 2)) *
         (∏ i, θ i ^ degree A i) * rateFactor A lam b / adjFactorial A := by
-  obtain ⟨hsymm, heven⟩ := hA
-  have hoff : ∀ i j, Real.exp (-(θ i * θ j * lam (b i) (b j))) *
-      (θ i * θ j * lam (b i) (b j)) ^ A i j / ((A i j).factorial : ℝ) =
-      Real.exp (-(θ i * θ j * lam (b i) (b j))) * (θ i ^ A i j * θ j ^ A i j) *
-        lam (b i) (b j) ^ A i j / ((A i j).factorial : ℝ) := by
-    intro i j
-    rw [mul_pow, mul_pow]
-    ring
-  have hdiag : ∀ i, Real.exp (-(θ i ^ 2 * lam (b i) (b i) / 2)) *
-      (θ i ^ 2 * lam (b i) (b i) / 2) ^ (A i i / 2) / ((A i i / 2).factorial : ℝ) =
-      Real.exp (-(θ i ^ 2 * lam (b i) (b i) / 2)) * θ i ^ A i i *
-        lam (b i) (b i) ^ (A i i / 2) / ((A i i).doubleFactorial : ℝ) := by
-    intro i
-    have h2 := Nat.two_mul_div_two_of_even (heven i)
-    have hd : ((A i i).doubleFactorial : ℝ) = 2 ^ (A i i / 2) * ((A i i / 2).factorial : ℝ) := by
-      have := Nat.doubleFactorial_two_mul (A i i / 2)
-      rw [h2] at this
-      exact_mod_cast this
-    have ht : θ i ^ A i i = (θ i ^ 2) ^ (A i i / 2) := by rw [← pow_mul, h2]
-    rw [hd, ht, div_pow, mul_pow]
-    have : (2 : ℝ) ^ (A i i / 2) ≠ 0 := by positivity
-    have : ((A i i / 2).factorial : ℝ) ≠ 0 := by positivity
-    field_simp
-  have hexp : Real.exp (-(∑ i, ∑ j with i < j, θ i * θ j * lam (b i) (b j) +
-      ∑ i, θ i ^ 2 * lam (b i) (b i) / 2)) =
-      Real.exp (∑ i, ∑ j with i < j, -(θ i * θ j * lam (b i) (b j))) *
-        Real.exp (∑ i, -(θ i ^ 2 * lam (b i) (b i) / 2)) := by
-    rw [← Real.exp_add]
-    simp only [Finset.sum_neg_distrib]
-    ring_nf
-  unfold dcsbmLikelihood rateFactor adjFactorial
-  rw [← prod_theta_pow_eq_prod_pow_degree A hsymm θ, hexp]
-  simp_rw [hoff, hdiag]
-  simp only [Finset.prod_div_distrib, Finset.prod_mul_distrib, ← Real.exp_sum, Nat.cast_prod,
-    Nat.cast_mul]
-  ring
+  have hlik : dcsbmLikelihood A lam θ b =
+      NetSciSbm.poissonLikelihood (NetworkScience.Multigraph.ofAdj A) b θ lam := by
+    simp only [dcsbmLikelihood, NetSciSbm.poissonLikelihood, adj_ofAdj A hA]
+  rw [hlik, NetSciSbm.poissonLikelihood_eq_exp_mul, adj_ofAdj A hA, rateFactor, adjFactorial]
+  simp only [← degree_eq_degree_ofAdj A hA]
+  push_cast
+  rfl
 
 /-! ### The sums of `θ̂` and the rates of Eq. (4) -/
 

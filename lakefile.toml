@@ -25,7 +25,7 @@ rev = "afc10457fd70413e4e20476c2db1871c46a08343"
 [[require]]
 name = "NetSciSbm"
 git = "https://github.com/formal-network-science/lean4-netsci-sbm"
-rev = "3c4c40395b06d68949ace7702786ceef67f76a12"
+rev = "967f4399ed0006bd66c94fb46847e32ad3811b14"
 
 [[require]]
 name = "mathlib"
