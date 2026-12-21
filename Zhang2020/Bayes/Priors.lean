@@ -6,8 +6,7 @@ public import Zhang2020.Basic.Analysis.SpecialFunctions.PowMulExp
 public import Zhang2020.Bayes.SimplexPrior
 public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Zhang2020.Basic.Combinatorics.Compositions
-import NetworkScience.ForMathlib.Probability.PoissonSplitting
+import NetSciSbm.Prior.Partition
 
 /-! # Section III: the priors of the Bayesian planted partition model
 
@@ -35,74 +34,19 @@ noncomputable def partitionPrior (b : Fin N → Fin B) : ℝ :=
   (∏ r, ((groupSize b r).factorial : ℝ)) / N.factorial / ((N - 1).choose (B - 1) : ℝ) / N
 
 /-- The surjective maps `b : Fin N → Fin B` (`B ≥ 1`), weighted by `∏_r n_r! / N!`, add up to the
-number `C(N - 1, B - 1)` of compositions of `N` into `B` positive parts: the maps with group sizes
-`n`, all surjective when `n` is positive, number `N! / ∏_r n_r!`. -/
+number `C(N - 1, B - 1)` of compositions of `N` into `B` positive parts
+(`NetSciSbm.sum_surjective_prod_factorial_div`). -/
 private lemma sum_surjective_prod_factorial_div (hB : 0 < B) (hN : 0 < N) :
     ∑ b : {b : Fin N → Fin B // Function.Surjective b},
         (∏ r, ((groupSize b.1 r).factorial : ℝ)) / N.factorial =
       ((N - 1).choose (B - 1) : ℝ) := by
+  have : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   have : Nonempty (Fin B) := ⟨⟨0, hB⟩⟩
-  rw [← Finset.sum_subtype (univ.filter fun b : Fin N → Fin B => Function.Surjective b)
+  have h := NetSciSbm.sum_surjective_prod_factorial_div (V := Fin N) (β := Fin B)
+  simp only [Fintype.card_fin] at h
+  rw [← h, ← Finset.sum_subtype (univ.filter fun b : Fin N → Fin B => Function.Surjective b)
     (fun b => by simp) (fun b => (∏ r, ((groupSize b r).factorial : ℝ)) / N.factorial)]
-  -- the maps by their group sizes, a composition of `N`
-  have hmaps : ∀ b ∈ univ.filter fun b : Fin N → Fin B => Function.Surjective b,
-      (fun r => groupSize b r) ∈
-        {x ∈ piAntidiag (univ : Finset (Fin B)) N | ∀ r, 0 < x r} := by
-    intro b hb
-    have hb' : Function.Surjective b := (mem_filter.1 hb).2
-    refine mem_filter.2 ⟨mem_piAntidiag.2 ⟨?_, fun r _ => mem_univ r⟩,
-      fun r => groupSize_pos_of_surjective hb' r⟩
-    have h := (card_eq_sum_card_fiberwise (s := (univ : Finset (Fin N))) (t := univ) (f := b)
-      fun i _ => mem_univ (b i)).symm
-    rw [card_univ, Fintype.card_fin] at h
-    exact h
-  rw [← Finset.sum_fiberwise_of_maps_to hmaps]
-  have hfib : ∀ x ∈ {x ∈ piAntidiag (univ : Finset (Fin B)) N | ∀ r, 0 < x r},
-      ∑ b ∈ univ.filter (fun b : Fin N → Fin B => Function.Surjective b) with
-          (fun r => groupSize b r) = x,
-        (∏ r, ((groupSize b r).factorial : ℝ)) / N.factorial = 1 := by
-    intro x hx
-    obtain ⟨hxs, hxpos⟩ := mem_filter.1 hx
-    have hxsum : ∑ r, x r = N := (mem_piAntidiag.1 hxs).1
-    -- the maps with group sizes `x` are surjective
-    have hset : (univ.filter fun b : Fin N → Fin B => Function.Surjective b).filter
-        (fun b => (fun r => groupSize b r) = x) =
-          univ.filter fun b : Fin N → Fin B => ProbabilityTheory.countVec b = x := by
-      ext b
-      simp only [mem_filter, mem_univ, true_and]
-      constructor
-      · rintro ⟨-, h⟩
-        exact h
-      · intro h
-        refine ⟨fun r => ?_, h⟩
-        have hpos : 0 < groupSize b r := by
-          rw [show groupSize b r = x r from congrFun h r]
-          exact hxpos r
-        obtain ⟨i, hi⟩ := card_pos.1 hpos
-        exact ⟨i, (mem_filter.1 hi).2⟩
-    have hconst : ∀ b ∈ univ.filter fun b : Fin N → Fin B => ProbabilityTheory.countVec b = x,
-        (∏ r, ((groupSize b r).factorial : ℝ)) / N.factorial =
-          (∏ r, ((x r).factorial : ℝ)) / N.factorial := by
-      intro b hb
-      have h : ProbabilityTheory.countVec b = x := (mem_filter.1 hb).2
-      rw [← h]
-      rfl
-    rw [hset, sum_congr rfl hconst, sum_const, ProbabilityTheory.card_countVec_eq,
-      ite_eq_left hxsum, nsmul_eq_mul]
-    have hspec := Nat.multinomial_spec univ x
-    rw [hxsum] at hspec
-    have hN0 : (N.factorial : ℝ) ≠ 0 := by positivity
-    rw [← hspec]
-    push_cast
-    have hp : (∏ r, ((x r).factorial : ℝ)) ≠ 0 :=
-      Finset.prod_ne_zero_iff.2 fun r _ => by positivity
-    have hm : (Nat.multinomial univ x : ℝ) ≠ 0 := by
-      exact_mod_cast (Nat.multinomial_pos univ x).ne'
-    field_simp
-  have hc := card_piAntidiag_univ_filter_pos (ι := Fin B) hN
-  rw [Fintype.card_fin] at hc
-  rw [sum_congr rfl hfib, sum_const, nsmul_eq_mul, mul_one]
-  exact_mod_cast (by convert hc)
+  rfl
 
 /-- **Equation (22)** (`zhang2020:eq:bprior`): the prior on partitions is a probability distribution
 on the labelled partitions into nonempty groups (Ref. [24], Peixoto 2017).

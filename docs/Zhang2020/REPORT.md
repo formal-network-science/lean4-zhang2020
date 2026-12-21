@@ -16,8 +16,9 @@ Status of the formalization:
   theorem also refutes the printed version (Section 3).
 - Every statement is proved, with no assumption. The results of Peixoto (2017) that the paper uses
   (the normalizations of its partition prior, microcanonical likelihood and degree prior) are proved
-  by Peixoto's arguments, from the counts of pairings of half-edges of King (2004) and Peixoto (2012)
-  in NetworkScience.
+  by Peixoto's arguments: the first two from the library of the family of the stochastic block model,
+  NetSciSbm, which proves them from the counts of pairings of half-edges of King (2004) and Peixoto
+  (2012) in NetworkScience.
 - The results that the paper cites in its arguments are proved: the convergence theorem for finite
   Markov chains, the Metropolis–Hastings chain of Hastings (1970), the Dirichlet integral and
   Stirling's bounds (Section 2).
@@ -51,9 +52,9 @@ Status of the formalization:
 | Convergence of an irreducible aperiodic finite Markov chain to its stationary law | Section III B | Feller (1968), Section XV.7 | [`Matrix.tendsto_pow_apply_of_isIrreducible_of_isAperiodic`](../../Zhang2020/Basic/Probability/MarkovChain/Convergence.lean#L125) | Doeblin's: aperiodicity and irreducibility give a power with all entries at least `δ > 0`, and the spread of each column then contracts by `1 - δ` |
 | Detailed balance and stationarity of the Metropolis–Hastings chain | Section III B | Hastings (1970), Section 2.2, Eqs. (4) to (6); Metropolis et al. (1953) | [`External.Hastings1970.detailed_balance`](../../Zhang2020/External/Hastings1970/MetropolisHastings.lean#L81), [`External.Hastings1970.mhKernel_stationary`](../../Zhang2020/External/Hastings1970/MetropolisHastings.lean#L103) | a case split on which of the two acceptance probabilities of a pair is `1` (Hastings verifies Eq. (4) for any symmetric `s_ij`) |
 | Convergence of the Metropolis–Hastings chain | Section III B | not in Hastings (1970), who cites Chung (1960) for the ergodic averages and leaves irreducibility to each application (Section 2.2) | [`External.Hastings1970.tendsto_mhKernel_pow`](../../Zhang2020/External/Hastings1970/MetropolisHastings.lean#L129) | the convergence theorem above, with irreducibility and aperiodicity inherited from the proposal when the reverse of each proposed move can be proposed |
-| The normalization of the partition prior, Eq. (22) | Eq. (22) ("see Ref. [24] for a derivation") | Peixoto (2017) | [`Zhang2020.eq22_sum`](../../Zhang2020/Bayes/Priors.lean#L113) | Peixoto's: the labelled partitions with sizes `n` number `N!/∏ n_r!`, the sizes are the `C(N-1, B-1)` compositions of `N`, and `B` runs over `1` to `N` |
-| The normalization of the microcanonical likelihood, Eq. (29) | Eqs. (29), (36), (37), (41) | Peixoto (2017) | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L193) | Peixoto's, on the fibres of the uniform pairing of half-edges: each multigraph comes from `∏ k_i!/(∏_{i<j} A_ij! ∏_i A_ii!!)` pairings ([`NetworkScience.Multigraph.card_isPairing_ofPairing_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Multigraph/Configuration.lean#L74), after King 2004), and the pairings with block counts `e` number `∏ k_i!` times `∏ e_r!/(∏_{r<s} e_rs! ∏ e_rr!!)` ([`Equiv.Perm.card_isPairing_classPairCount_mul`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/Combinatorics/Pairing.lean#L543), the count of Eq. (39) of Peixoto 2012) |
-| The normalization of the degree prior, Eq. (33) | Eqs. (33), (37), (41) | Peixoto (2017) | [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L417) | the prior is uniform over the `∏_r C(e_r + n_r - 1, e_r)` degree sequences (stars and bars) |
+| The normalization of the partition prior, Eq. (22) | Eq. (22) ("see Ref. [24] for a derivation") | Peixoto (2017) | [`Zhang2020.eq22_sum`](../../Zhang2020/Bayes/Priors.lean#L57) | Peixoto's: the labelled partitions with sizes `n` number `N!/∏ n_r!`, the sizes are the `C(N-1, B-1)` compositions of `N` ([`NetSciSbm.sum_surjective_prod_factorial_div`](https://github.com/formal-network-science/lean4-netsci-sbm/blob/3c4c40395b06d68949ace7702786ceef67f76a12/NetSciSbm/Prior/Partition.lean#L55)), and `B` runs over `1` to `N` |
+| The normalization of the microcanonical likelihood, Eq. (29) | Eqs. (29), (36), (37), (41) | Peixoto (2017) | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L242) | Peixoto's, on the fibres of the uniform pairing of half-edges ([`NetSciSbm.hasSum_microLikelihood`](https://github.com/formal-network-science/lean4-netsci-sbm/blob/3c4c40395b06d68949ace7702786ceef67f76a12/NetSciSbm/Likelihood/Microcanonical.lean#L142), with the bridge [`microLikelihood_eq_netSciSbm`](../../Zhang2020/Bayes/Microcanonical.lean#L206)): each multigraph comes from `∏ k_i!/(∏_{i<j} A_ij! ∏_i A_ii!!)` pairings ([`NetworkScience.Multigraph.card_isPairing_ofPairing_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Multigraph/Configuration.lean#L74), after King 2004), and the pairings with block counts `e` number `∏ k_i!` times `∏ e_r!/(∏_{r<s} e_rs! ∏ e_rr!!)` ([`Equiv.Perm.card_isPairing_classPairCount_mul`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/Combinatorics/Pairing.lean#L543), the count of Eq. (39) of Peixoto 2012) |
+| The normalization of the degree prior, Eq. (33) | Eqs. (33), (37), (41) | Peixoto (2017) | [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L457) | the prior is uniform over the `∏_r C(e_r + n_r - 1, e_r)` degree sequences (stars and bars) |
 | The Dirichlet integral `∫ ∏ θ_i^{k_i} = ∏ k_i! / (∑ k + n - 1)!` over the simplex | Eqs. (24), (27), (A2) | standard | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) | induction on the coordinates, with Fubini and the Beta integral |
 | Stirling's formula with explicit remainders | Eq. (50) | standard | Mathlib's `Stirling.stirlingSeq` bounds, and [`Zhang2020/Basic/Analysis/SpecialFunctions/LogFactorial.lean`](../../Zhang2020/Basic/Analysis/SpecialFunctions/LogFactorial.lean) | Mathlib |
 
@@ -163,16 +164,16 @@ stands.
 
 TeX lines 524-525: "`λ̄` is a hyperparameter that determines the expected total number of edges,
 with `λ̄ = 2⟨E⟩/B²`." With `θ̂_r = 1` and the priors of Eqs. (25) and (26) (means `2λ̄` and `λ̄`), the
-expected number of edges is `B λ̄ + C(B,2) λ̄ = λ̄ B(B+1)/2` ([`prior_mean_numEdges`](../../Zhang2020/Bayes/Priors.lean#L238)), so
-`λ̄ = 2⟨E⟩/(B(B+1))` ([`lambda_bar_ne`](../../Zhang2020/Bayes/Priors.lean#L272)). `λ̄` is integrated out or replaced later, and no result
+expected number of edges is `B λ̄ + C(B,2) λ̄ = λ̄ B(B+1)/2` ([`prior_mean_numEdges`](../../Zhang2020/Bayes/Priors.lean#L182)), so
+`λ̄ = 2⟨E⟩/(B(B+1))` ([`lambda_bar_ne`](../../Zhang2020/Bayes/Priors.lean#L216)). `λ̄` is integrated out or replaced later, and no result
 depends on it.
 
 ### E7. Eq. (29): the microcanonical likelihood
 
 TeX line 544: printed `∏_{r<s} e_rs! ∏_r e_rr!! ∏_i k_i! / (∏_r e_r!! ∏_{i<j} A_ij! ∏_i A_ii!)`. The
 likelihood of Peixoto (2017) has `∏_r e_r!` and `∏_i A_ii!!`; with the printed form, the product of
-Eq. (28) does not give Eq. (27), and it does not sum to `1`. Lean: [`microLikelihood`](../../Zhang2020/Bayes/Microcanonical.lean#L36) has the correct
-form, [`eq28`](../../Zhang2020/Bayes/Microcanonical.lean#L158) proves Eq. (28), and [`eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L193) its normalization.
+Eq. (28) does not give Eq. (27), and it does not sum to `1`. Lean: [`microLikelihood`](../../Zhang2020/Bayes/Microcanonical.lean#L37) has the correct
+form, [`eq28`](../../Zhang2020/Bayes/Microcanonical.lean#L159) proves Eq. (28), and [`eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L242) its normalization.
 
 ### E8. Section III B: convergence of Metropolis–Hastings
 
@@ -257,7 +258,7 @@ The final Eq. (41) is right ([`eqA6_eq41`](../../Zhang2020/Bayes/NonUniform.lean
 - Eq. (11): `θ̂_r` for `θ̂_{b_i}`; Eq. (14): `e_r` for `e_{b_i}`.
 - Eq. (19): the factor `δ_{b_i b_j}` is missing; as printed, `Q = 1 - γ` for every partition.
 - Section III, after Eq. (23): "`C(B,2) λ_in` the number of edges outside communities" for
-  `C(B,2) λ_out` ([`interpretation`](../../Zhang2020/Bayes/Priors.lean#L175)).
+  `C(B,2) λ_out` ([`interpretation`](../../Zhang2020/Bayes/Priors.lean#L119)).
 - Eq. (36): `P(e | e_in, e_out | b)` for `P(e | e_in, e_out, b)` (TeX line 597).
 - Appendix A, the prior on `θ`: `δ(∑_r θ_i δ_{b_i,r} - 1)` for `δ(∑_i θ_i δ_{b_i,r} - 1)` (TeX line 1266).
 - Eqs. (A2) and (A3): `P(A | λ, b)` for `P(A | λ̄, b)`.
@@ -283,8 +284,8 @@ standing assumptions of the paper, which makes them more general:
 | --- | --- | --- |
 | Eqs. (7) to (10), (11), (47); the characterization of the reproduced degrees; the convergence of Metropolis–Hastings | `A` is a multigraph | [`eq7_eq8_eq9`](../../Zhang2020/PlantedPartition.lean#L682), [`eq10`](../../Zhang2020/PlantedPartition.lean#L781), [`eq11`](../../Zhang2020/PlantedPartition.lean#L842), [`eq47`](../../Zhang2020/Artificial.lean#L161), [`degrees_in_expectation_iff`](../../Zhang2020/PlantedPartition.lean#L919), [`mcmc_converges`](../../Zhang2020/Inference.lean#L97) |
 | The characterization of the reproduced degrees | at least two groups | [`degrees_in_expectation_iff`](../../Zhang2020/PlantedPartition.lean#L919) |
-| Eqs. (36), (37), (A6), (41) as identities | every group nonempty | [`eq36_eq37`](../../Zhang2020/Bayes/Microcanonical.lean#L479), [`eqA6_eq41`](../../Zhang2020/Bayes/NonUniform.lean#L474) |
-| Eq. (35) | `B ≥ 1` | [`eq35_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L447) |
+| Eqs. (36), (37), (A6), (41) as identities | every group nonempty | [`eq36_eq37`](../../Zhang2020/Bayes/Microcanonical.lean#L519), [`eqA6_eq41`](../../Zhang2020/Bayes/NonUniform.lean#L474) |
+| Eq. (35) | `B ≥ 1` | [`eq35_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L487) |
 | The construction of Section IV A | `B ≥ 2` | [`ring_exists`](../../Zhang2020/Resolution/Modularity.lean#L156) |
 
 ## 6. How the formalization reads the paper
@@ -357,31 +358,31 @@ Generated by [`scripts/Audit.lean`](../../scripts/Audit.lean): the results of pr
 | `zhang2020:beta-choice` | [`Zhang2020.beta_choice_paper`](../../Zhang2020/Artificial.lean#L147) | – |
 | `zhang2020:eq47` | [`Zhang2020.eq47`](../../Zhang2020/Artificial.lean#L161) | – |
 | `zhang2020:eq:pp_canonical` | [`Zhang2020.eq27`](../../Zhang2020/Bayes/Canonical.lean#L67) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
-| `zhang2020:eq:pp_micro` | [`Zhang2020.eq28`](../../Zhang2020/Bayes/Microcanonical.lean#L158) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
-| `zhang2020:eq29` | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L193) | [`NetworkScience.Multigraph.card_isPairing_ofPairing_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Multigraph/Configuration.lean#L74), [`Equiv.Perm.card_isPairing_classPairCount_mul`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/Combinatorics/Pairing.lean#L543) |
-| `zhang2020:micro-exact-degrees` | [`Zhang2020.micro_exact_degrees`](../../Zhang2020/Bayes/Microcanonical.lean#L244) | – |
-| `zhang2020:arbitrary-degrees` | [`Zhang2020.degreePrior_pos`](../../Zhang2020/Bayes/Microcanonical.lean#L253) | – |
-| `zhang2020:eq30` | [`Zhang2020.eq30_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L283) | – |
-| `zhang2020:eq31` | [`Zhang2020.eq31_eq32`](../../Zhang2020/Bayes/Microcanonical.lean#L380) | – |
-| `zhang2020:eq33` | [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L417) | – |
-| `zhang2020:eq34` | [`Zhang2020.eq35_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L447) | – |
-| `zhang2020:eq37` | [`Zhang2020.eq36_eq37`](../../Zhang2020/Bayes/Microcanonical.lean#L479) | – |
-| `zhang2020:eq37` | [`Zhang2020.eq37_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L500) | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L193), [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L417) |
-| `zhang2020:eq38` | [`Zhang2020.eq38_eq39`](../../Zhang2020/Bayes/Microcanonical.lean#L643) | – |
+| `zhang2020:eq:pp_micro` | [`Zhang2020.eq28`](../../Zhang2020/Bayes/Microcanonical.lean#L159) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
+| `zhang2020:eq29` | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L242) | [`NetworkScience.Multigraph.card_isPairing_ofPairing_eq`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/Multigraph/Configuration.lean#L74), [`Equiv.Perm.card_isPairing_classPairCount_mul`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/Combinatorics/Pairing.lean#L543) |
+| `zhang2020:micro-exact-degrees` | [`Zhang2020.micro_exact_degrees`](../../Zhang2020/Bayes/Microcanonical.lean#L284) | – |
+| `zhang2020:arbitrary-degrees` | [`Zhang2020.degreePrior_pos`](../../Zhang2020/Bayes/Microcanonical.lean#L293) | – |
+| `zhang2020:eq30` | [`Zhang2020.eq30_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L323) | – |
+| `zhang2020:eq31` | [`Zhang2020.eq31_eq32`](../../Zhang2020/Bayes/Microcanonical.lean#L420) | – |
+| `zhang2020:eq33` | [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L457) | – |
+| `zhang2020:eq34` | [`Zhang2020.eq35_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L487) | – |
+| `zhang2020:eq37` | [`Zhang2020.eq36_eq37`](../../Zhang2020/Bayes/Microcanonical.lean#L519) | – |
+| `zhang2020:eq37` | [`Zhang2020.eq37_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L540) | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L242), [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L457) |
+| `zhang2020:eq38` | [`Zhang2020.eq38_eq39`](../../Zhang2020/Bayes/Microcanonical.lean#L683) | – |
 | `zhang2020:local-move` | [`Zhang2020.local_move`](../../Zhang2020/Bayes/Moves.lean#L120) | – |
 | `zhang2020:eqA1` | [`Zhang2020.eqA1`](../../Zhang2020/Bayes/NonUniform.lean#L169) | – |
 | `zhang2020:eqA2` | [`Zhang2020.eqA2`](../../Zhang2020/Bayes/NonUniform.lean#L248) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
 | `zhang2020:eqA3` | [`Zhang2020.eqA3`](../../Zhang2020/Bayes/NonUniform.lean#L365) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
 | `zhang2020:eqA4` | [`Zhang2020.eqA4_eqA5`](../../Zhang2020/Bayes/NonUniform.lean#L409) | – |
 | `zhang2020:eq:nupp` | [`Zhang2020.eqA6_eq41`](../../Zhang2020/Bayes/NonUniform.lean#L474) | – |
-| `zhang2020:eq:nupp` | [`Zhang2020.eq41_sum`](../../Zhang2020/Bayes/NonUniform.lean#L503) | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L193), [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L417) |
-| `zhang2020:eq:bprior` | [`Zhang2020.eq22_sum`](../../Zhang2020/Bayes/Priors.lean#L113) | – |
-| `zhang2020:eq:posterior` | [`Zhang2020.eq20_sum`](../../Zhang2020/Bayes/Priors.lean#L147) | – |
-| `zhang2020:eq24` | [`Zhang2020.eq24`](../../Zhang2020/Bayes/Priors.lean#L155) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
-| `zhang2020:eq25` | [`Zhang2020.eq25_eq26`](../../Zhang2020/Bayes/Priors.lean#L167) | – |
-| `zhang2020:interpretation` | [`Zhang2020.interpretation`](../../Zhang2020/Bayes/Priors.lean#L175) | – |
-| `zhang2020:lambda-bar-mean` | [`Zhang2020.prior_mean_numEdges`](../../Zhang2020/Bayes/Priors.lean#L238) | – |
-| `zhang2020:lambda-bar-mean` | [`Zhang2020.lambda_bar_ne`](../../Zhang2020/Bayes/Priors.lean#L272) | – |
+| `zhang2020:eq:nupp` | [`Zhang2020.eq41_sum`](../../Zhang2020/Bayes/NonUniform.lean#L503) | [`Zhang2020.eq29_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L242), [`Zhang2020.eq33_sum`](../../Zhang2020/Bayes/Microcanonical.lean#L457) |
+| `zhang2020:eq:bprior` | [`Zhang2020.eq22_sum`](../../Zhang2020/Bayes/Priors.lean#L57) | – |
+| `zhang2020:eq:posterior` | [`Zhang2020.eq20_sum`](../../Zhang2020/Bayes/Priors.lean#L91) | – |
+| `zhang2020:eq24` | [`Zhang2020.eq24`](../../Zhang2020/Bayes/Priors.lean#L99) | [`MeasureTheory.integral_lowerSimplex_pow`](https://github.com/formal-network-science/lean4-netsci/blob/f30a273e667a811c7f18eae034a322fc6eee9eca/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L264) |
+| `zhang2020:eq25` | [`Zhang2020.eq25_eq26`](../../Zhang2020/Bayes/Priors.lean#L111) | – |
+| `zhang2020:interpretation` | [`Zhang2020.interpretation`](../../Zhang2020/Bayes/Priors.lean#L119) | – |
+| `zhang2020:lambda-bar-mean` | [`Zhang2020.prior_mean_numEdges`](../../Zhang2020/Bayes/Priors.lean#L182) | – |
+| `zhang2020:lambda-bar-mean` | [`Zhang2020.lambda_bar_ne`](../../Zhang2020/Bayes/Priors.lean#L216) | – |
 | `zhang2020:eq53` | [`Zhang2020.eq53_eq55`](../../Zhang2020/Empirical.lean#L25) | – |
 | `zhang2020:q_r` | [`Zhang2020.modularity_eq_sum`](../../Zhang2020/Empirical.lean#L41) | – |
 | `zhang2020:eqB3` | [`Zhang2020.eqB3_hasSum`](../../Zhang2020/Equivalence.lean#L37) | – |
@@ -619,11 +620,12 @@ graph-tool's stochastic block models).
   multigraphs of the collection's root library, `NetworkScience` ([`Zhang2020/NetworkCore.lean`](../../Zhang2020/NetworkCore.lean)).
   The library computes with its own definitions, which the Challenge needs; stating its lemmas on the
   root library's multigraphs would let other papers reuse them.
-- The normalizations of Peixoto (2017) are proved here in this paper's terms; the formalization of
-  Peixoto (2017) in the collection states them in its own, and a bridge between the two is one
-  lemma each.
+- The prior on `θ` of Eq. (24), the partition prior's count of Eq. (22) and the microcanonical
+  likelihood of Eq. (29) are those of NetSciSbm, the library of the family of the stochastic block
+  model, which the formalization of Peixoto (2017) shares ([`thetaPrior_eq_simplexPrior`](../../Zhang2020/Bayes/SimplexPrior.lean#L31),
+  [`microLikelihood_eq_netSciSbm`](../../Zhang2020/Bayes/Microcanonical.lean#L206)). The normalization of the degree prior, Eq. (33), is proved here.
 - [`Zhang2020/Basic`](../../Zhang2020/Basic) holds general mathematics that Mathlib lacks: the convergence theorem for finite
-  Markov chains, the Dirichlet integral over any finite index type, the Gamma integral of `x^n e^{-ax}`, Stirling's bounds with
-  explicit remainders, the counts of compositions, and products of summable families over a finite
-  index (its README says where each could go). [`Zhang2020/External/Hastings1970`](../../Zhang2020/External/Hastings1970) holds the
+  Markov chains, the Gamma integral of `x^n e^{-ax}`, Stirling's bounds with explicit remainders, the
+  counts of tuples with given sums, and products of summable families over a finite index (its
+  README says where each could go). [`Zhang2020/External/Hastings1970`](../../Zhang2020/External/Hastings1970) holds the
   Metropolis–Hastings chain, which other formalizations of samplers can reuse.

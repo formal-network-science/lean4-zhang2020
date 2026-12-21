@@ -14,8 +14,9 @@ Every mathematical claim of the paper is stated and proved here, with no assumpt
 form where the paper is wrong; the empirical results, the costs of the algorithm and informal
 remarks are not formalized ([the report](docs/Zhang2020/REPORT.md), Section 9). The results of Peixoto (2017) that
 the paper uses, the normalizations of its partition prior, microcanonical likelihood and degree
-prior, are proved by Peixoto's arguments from the counts of pairings of half-edges of King (2004)
-and Peixoto (2012) in NetworkScience.
+prior, are proved by Peixoto's arguments, two of them in NetSciSbm, the library of the family of
+the stochastic block model, from the counts of pairings of half-edges of King (2004) and Peixoto
+(2012) in NetworkScience.
 
 It belongs to the hub
 [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection)
@@ -45,7 +46,7 @@ The theorems of the Challenge ([`palomar/Zhang2020/Challenge.lean`](palomar/Zhan
 | Eq. (1) | [`eq1_hasSum`](Zhang2020/PlantedPartition.lean#L57) | the Poisson degree-corrected SBM is a probability distribution on multigraphs |
 | Eq. (24) | [`eq24_prior`](palomar/Zhang2020/Challenge.lean#L274) | the prior on `θ` is a probability measure on the simplices of the groups |
 | Eq. (27) | [`eq27`](Zhang2020/Bayes/Canonical.lean#L67) | the marginal likelihood of the planted partition model, integrated over its parameters |
-| Eqs. (37), (41) | [`eq37_sum`](Zhang2020/Bayes/Microcanonical.lean#L500), [`eq41_sum`](Zhang2020/Bayes/NonUniform.lean#L503) | the nonparametric marginal likelihoods are probability distributions on the multigraphs with `E` edges |
+| Eqs. (37), (41) | [`eq37_sum`](Zhang2020/Bayes/Microcanonical.lean#L540), [`eq41_sum`](Zhang2020/Bayes/NonUniform.lean#L503) | the nonparametric marginal likelihoods are probability distributions on the multigraphs with `E` edges |
 | Eqs. (15) to (19) | [`logLik_eq_modularity`](Zhang2020/Modularity.lean#L219), [`modularity_equivalence`](Zhang2020/Modularity.lean#L234) | at fixed rates the log-likelihood is `μ E Q_γ` plus a constant; for `λ_in > λ_out` it orders the partitions as the generalized modularity does |
 | Eqs. (48), (49) | [`eq48`](Zhang2020/Resolution/Modularity.lean#L243), [`eq49`](Zhang2020/Resolution/Modularity.lean#L273), [`merge_iff`](Zhang2020/Resolution/Modularity.lean#L351) | the ring of modules has `Q = 1 - B/E - γ/B`, maximal at `√(γE)`; merging pairs of modules raises `Q` exactly when `B² > 2γE` |
 | Eq. (52) | [`eq52`](Zhang2020/Resolution/Bayes.lean#L424), [`exact_maximizer`](Zhang2020/Resolution/Bayes.lean#L1053) | the Stirling form of the log-posterior, and the log-posterior up to the term that the paper drops, peak at `B ln N / N → (⟨k⟩ - 2)/2` |
@@ -80,9 +81,10 @@ except where the paper's step is wrong or has a gap ([the report](docs/Zhang2020
 | Library | Provides |
 | --- | --- |
 | Mathlib | everything the statements use |
-| [`Zhang2020/Basic`](Zhang2020/Basic), [`Zhang2020/External`](Zhang2020/External) | the convergence of finite Markov chains, Stirling's bounds, the counts of compositions, the Dirichlet integral over any finite index type, Hastings (1970) |
+| [`Zhang2020/Basic`](Zhang2020/Basic), [`Zhang2020/External`](Zhang2020/External) | the convergence of finite Markov chains, Stirling's bounds, the counts of tuples with given sums, Hastings (1970) |
 | NetworkScience | the multigraphs, degrees and block counts that [`Zhang2020/NetworkCore.lean`](Zhang2020/NetworkCore.lean) relates to the paper's; the counts of pairings of half-edges (King 2004; Peixoto 2012); the Dirichlet integral and the Poisson laws |
 | NetSciCommunityDetection | the hub's library, required by the collection's rules |
+| NetSciSbm | the prior on `θ` of Eq. (24), the count of the partition prior of Eq. (22) and the microcanonical likelihood of Eq. (29) with its normalization, shared with the formalization of Peixoto (2017) |
 
 ## Palomar
 

@@ -17,8 +17,10 @@ How this formalization was made, from the run log and the session transcripts.
   source and the sources.
 - From the collection's root library, NetworkScience: the Dirichlet integral, from the
   formalization of Peixoto (2014), and the counts of pairings of half-edges of King (2004) and
-  Peixoto (2012), from the formalization of Peixoto (2012), from which the normalizations of
-  Peixoto (2017) are proved.
+  Peixoto (2012), from the formalization of Peixoto (2012). From the library of the family of the
+  stochastic block model, NetSciSbm: the prior on `θ`, the count of the partition prior and the
+  microcanonical likelihood with its normalization, which it shares with the formalization of
+  Peixoto (2017).
 
 ## First formalization (2026-12-19)
 
@@ -68,3 +70,19 @@ Figures, from the session transcripts:
 The figures leave out the work of the other sessions on lean4-sbm (the layout of several
 papers, the formalizations of Peixoto (2012) and Peixoto (2014), the collection's root library), and
 the pauses between the maintainer's messages.
+
+## Streamlining (2026-12-21)
+
+At the maintainer's request, relayed by the session that plans the papers on the stochastic block
+model, the main session removed the lemmas that no result, Solution theorem or document used, merged
+a count of tuples that [`Zhang2020/Basic/`](../../Zhang2020/Basic) had twice, and named in the audit the declarations that the
+documents cite besides the paper's results. It then searched Mathlib and NetworkScience for each
+general lemma of [`Zhang2020/Basic/`](../../Zhang2020/Basic), with `exact?` on each statement and by name, and found none of them
+there. Last, it required NetSciSbm, the library of the family of the stochastic block model, and
+proved from it the moments of the prior on `θ`, the count of the partition prior and the
+normalization of the microcanonical likelihood, through one bridge each; no statement of the paper's
+results, of the definitions or of the Challenge changed.
+
+Figures, from the session transcript, from 14:18 PST, when the work's first branch was made, to
+14:42 PST: 0.4 h elapsed; no sub-agents; 78 tool calls; tokens 0.08M output, 0.19M input, 46M cache
+reads; 80 model calls, to `claude-opus-5-5`.

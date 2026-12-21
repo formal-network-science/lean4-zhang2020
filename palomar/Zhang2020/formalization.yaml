@@ -57,8 +57,9 @@ sources:
     relationship: "background"
     note: >-
       Its partition prior, degree prior and microcanonical likelihood are Eqs. (22), (33) and (29)
-      of the paper. Their normalizations are proved by Peixoto's arguments: the microcanonical one
-      from the fibres of the uniform pairing of half-edges, with the counts of the formalization of
+      of the paper. Their normalizations are proved by Peixoto's arguments: the partition prior's
+      and the microcanonical one in NetSciSbm, the library of the family of the stochastic block
+      model, the latter from the fibres of the uniform pairing of half-edges, with the counts of
       King (2004) and Peixoto (2012) in NetworkScience.
     author_endorsement: "not-contacted"
   - title: "Monte Carlo sampling methods using Markov chains and their applications"
@@ -245,5 +246,6 @@ alignment:
 
 acknowledgements: >-
   Mathlib; the libraries of the collection formal-network-science (NetworkScience,
-  NetSciCommunityDetection), with the counts of pairings of half-edges from the formalization of
-  Peixoto (2012) and the Dirichlet integral from the formalization of Peixoto (2014).
+  NetSciCommunityDetection, NetSciSbm), with the counts of pairings of half-edges from the
+  formalization of Peixoto (2012) and the Dirichlet integral from the formalization of Peixoto
+  (2014).

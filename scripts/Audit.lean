@@ -28,16 +28,22 @@ import all NetworkScience.Multigraph.Configuration
 import all NetworkScience.Multigraph.Directed
 import all NetworkScience.Partition.Basic
 import all NetSciCommunityDetection
+import all NetSciSbm
+import all NetSciSbm.ForMathlib.Algebra.OrderedPairs
+import all NetSciSbm.ForMathlib.Combinatorics.Compositions
+import all NetSciSbm.ForMathlib.MeasureTheory.DirichletFintype
+import all NetSciSbm.Likelihood.Microcanonical
+import all NetSciSbm.Likelihood.Poisson
+import all NetSciSbm.Prior.Partition
+import all NetSciSbm.Prior.Simplex
 import all Zhang2020.Artificial
 import all Zhang2020.Basic.Algebra.BigOperators.FinPairsLt
 import all Zhang2020.Basic.Analysis.SpecialFunctions.LogAsymptotics
 import all Zhang2020.Basic.Analysis.SpecialFunctions.LogFactorial
 import all Zhang2020.Basic.Analysis.SpecialFunctions.MulLog
 import all Zhang2020.Basic.Analysis.SpecialFunctions.PowMulExp
-import all Zhang2020.Basic.Combinatorics.Compositions
+import all Zhang2020.Basic.Combinatorics.FiberSums
 import all Zhang2020.Basic.Combinatorics.Multinomial
-import all Zhang2020.Basic.MeasureTheory.Integral.DirichletFintype
-import all Zhang2020.Basic.MeasureTheory.PiCurry
 import all Zhang2020.Basic.Probability.MarkovChain.Convergence
 import all Zhang2020.Basic.Probability.PoissonPMFReal
 import all Zhang2020.Basic.Topology.InfiniteSumPi
@@ -46,7 +52,6 @@ import all Zhang2020.Bayes.Counting
 import all Zhang2020.Bayes.Microcanonical
 import all Zhang2020.Bayes.Moves
 import all Zhang2020.Bayes.NonUniform
-import all Zhang2020.Bayes.Normalizations
 import all Zhang2020.Bayes.Priors
 import all Zhang2020.Bayes.SimplexPrior
 import all Zhang2020.BlockCounts
@@ -253,7 +258,7 @@ the paper's library and the Solution) but not the Challenge, or a module of a li
 repository requires. -/
 meta def isLibraryModule (m : Name) : Bool :=
   ((`Zhang2020).isPrefixOf m && m != `Zhang2020.Challenge) || (`NetworkScience).isPrefixOf m ||
-    (`NetSciCommunityDetection).isPrefixOf m
+    (`NetSciCommunityDetection).isPrefixOf m || (`NetSciSbm).isPrefixOf m
 
 meta def libraryConstants (env : Environment) : NameSet := Id.run do
   let mut s : NameSet := {}

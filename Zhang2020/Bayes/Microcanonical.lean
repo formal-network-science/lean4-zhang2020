@@ -2,10 +2,11 @@ module
 
 public import Zhang2020.Bayes.Canonical
 public import Zhang2020.BlockCounts
+public import Zhang2020.NetworkCore
+public import NetSciSbm.Likelihood.Microcanonical
 public import Zhang2020.Basic.Combinatorics.Multinomial
 public import Mathlib.Data.Nat.Choose.Multinomial
-import Zhang2020.Bayes.Normalizations
-import Zhang2020.Basic.Combinatorics.Compositions
+import Zhang2020.Basic.Combinatorics.FiberSums
 
 /-! # Section III: the microcanonical formulation and the nonparametric marginal
 
@@ -180,63 +181,102 @@ theorem eq28 (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A) (b : Fin N → 
 def multigraphsWithDegrees (k : Fin N → ℕ) : Finset (Fin N → Fin N → ℕ) :=
   (multigraphsWithEdges N ((∑ i, k i) / 2)).filter fun A => ∀ i, degree A i = k i
 
+/-- A matrix is a multigraph with the degrees `k` exactly when it is in `multigraphsWithDegrees k`:
+its entries are at most `2E`, `E = ∑_i k_i / 2`. -/
+theorem mem_multigraphsWithDegrees (k : Fin N → ℕ) (A : Fin N → Fin N → ℕ) :
+    A ∈ multigraphsWithDegrees k ↔ IsMultigraph A ∧ ∀ i, degree A i = k i := by
+  simp only [multigraphsWithDegrees, multigraphsWithEdges, mem_filter, Fintype.mem_piFinset,
+    mem_range]
+  constructor
+  · rintro ⟨⟨-, hA, -⟩, hdeg⟩
+    exact ⟨hA, hdeg⟩
+  · rintro ⟨hA, hdeg⟩
+    have hE : (∑ i, k i) / 2 = numEdges A := by
+      rw [← Finset.sum_congr rfl fun i _ => hdeg i, sum_degree_eq_two_mul_numEdges A hA,
+        Nat.mul_div_cancel_left _ two_pos]
+    refine ⟨⟨fun i j => ?_, hA, hE.symm⟩, hdeg⟩
+    have h1 : A i j ≤ degree A i :=
+      single_le_sum (f := A i) (fun _ _ => Nat.zero_le _) (mem_univ j)
+    have h2 := degree_le_two_mul_numEdges hA i
+    rw [hE]
+    omega
+
+/-- On a multigraph, `P(A | e, k, b)` of Eq. (29) is the likelihood of the microcanonical
+degree-corrected block model of the library, `NetSciSbm.microLikelihood`. -/
+theorem microLikelihood_eq_netSciSbm (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A)
+    (e : Fin B → Fin B → ℕ) (k : Fin N → ℕ) (b : Fin N → Fin B) :
+    microLikelihood A e k b = NetSciSbm.microLikelihood k b e (NetworkScience.Multigraph.ofAdj A) := by
+  have hcond : ((∀ i, degree A i = k i) ∧ ∀ r s, blockEdges A b r s = e r s) ↔
+      ((∀ i, (NetworkScience.Multigraph.ofAdj A).degree i = k i) ∧
+        ∀ r s, (NetworkScience.Multigraph.ofAdj A).blockEdges b r s = e r s) := by
+    simp only [← degree_eq_degree_ofAdj A hA, ← blockEdges_eq_blockEdges_ofAdj A hA]
+  rw [microLikelihood, NetSciSbm.microLikelihood, adj_ofAdj A hA]
+  by_cases h : (∀ i, degree A i = k i) ∧ ∀ r s, blockEdges A b r s = e r s
+  · simp only [h, hcond.1 h, adjFactorial]
+    have hQ : (∏ r, ∏ s with r < s, ((e r s).factorial : ℝ)) ≠ 0 :=
+      prod_ne_zero_iff.2 fun r _ => prod_ne_zero_iff.2 fun s _ => by positivity
+    have hD : ∏ r, ((e r r).doubleFactorial : ℝ) ≠ 0 :=
+      prod_ne_zero_iff.2 fun r _ => by exact_mod_cast (Nat.doubleFactorial_pos _).ne'
+    have hR : ∏ r, ((rowSum e r).factorial : ℝ) ≠ 0 :=
+      prod_ne_zero_iff.2 fun r _ => by positivity
+    have hP : (∏ i, ∏ j with i < j, ((A i j).factorial : ℝ)) ≠ 0 :=
+      prod_ne_zero_iff.2 fun i _ => prod_ne_zero_iff.2 fun j _ => by positivity
+    have hS : ∏ i, ((A i i).doubleFactorial : ℝ) ≠ 0 :=
+      prod_ne_zero_iff.2 fun i _ => by exact_mod_cast (Nat.doubleFactorial_pos _).ne'
+    simp only [rowSum] at hR ⊢
+    push_cast
+    field_simp
+  · simp only [h, mt hcond.2 h, ↓reduceIte]
+
 /-- **Equation (29) is a likelihood** (`zhang2020:eq29`, Ref. [24]): for a symmetric `e` with even
 diagonal and degrees `k` with `∑_{i ∈ r} k_i = e_r` in every group, `P(A | e, k, b)` sums to `1` over
 the multigraphs.
 
-Proof: Peixoto (2017)'s argument, the fibers of the uniform pairing of the half-edges: a multigraph
-`A` with degrees `k` is made by `∏_i k_i! / (∏_{i<j} A_ij! ∏_i A_ii!!)` pairings of the half-edges
-(King 2004: `NetworkScience.Multigraph.card_isPairing_ofPairing_eq`), and the pairings with block
-counts `e` number `∏_r e_r! / (∏_{r<s} e_rs! ∏_r e_rr!!)` (Peixoto 2012, Eq. (39)); splitting these
-pairings by the multigraph they make gives `∑_A ∏_i k_i! / (∏_{i<j} A_ij! ∏_i A_ii!!) = ∏_r e_r! / (∏_{r<s} e_rs!
-∏_r e_rr!!)` (`sum_prod_factorial_div_adjFactorial`). -/
+Proof: Peixoto (2017)'s argument, the fibers of the uniform pairing of the half-edges, in the
+library of the family (`NetSciSbm.hasSum_microLikelihood`): a multigraph `A` with degrees `k` is made
+by `∏_i k_i! / (∏_{i<j} A_ij! ∏_i A_ii!!)` pairings of the half-edges (King 2004:
+`NetworkScience.Multigraph.card_isPairing_ofPairing_eq`), and the pairings with block counts `e`
+number `∏_r e_r! / (∏_{r<s} e_rs! ∏_r e_rr!!)` (Peixoto 2012, Eq. (39)); splitting these pairings
+by the multigraph they make gives the sum `1`. On a multigraph, Eq. (29) is the library's likelihood
+(`microLikelihood_eq_netSciSbm`), which vanishes outside the multigraphs with degrees `k`. -/
 theorem eq29_sum (e : Fin B → Fin B → ℕ) (he : ∀ r s, e r s = e s r) (hd : ∀ r, Even (e r r))
     (k : Fin N → ℕ) (b : Fin N → Fin B) (hk : ∀ r, ∑ i with b i = r, k i = rowSum e r) :
     ∑ A ∈ multigraphsWithDegrees k, microLikelihood A e k b = 1 := by
-  -- the multigraphs with degrees `k` and block counts `e`
-  set U := (multigraphsWithDegrees k).filter
-    fun A => (∀ i, degree A i = k i) ∧ ∀ r s, blockEdges A b r s = e r s with hUdef
-  have hU : ∀ A, A ∈ U ↔ IsMultigraph A ∧ (∀ i, degree A i = k i) ∧ blockEdges A b = e := by
-    intro A
-    simp only [hUdef, multigraphsWithDegrees, multigraphsWithEdges, mem_filter,
-      Fintype.mem_piFinset, mem_range, funext_iff]
-    constructor
-    · rintro ⟨⟨⟨-, hA, -⟩, -⟩, hdeg, hbe⟩
-      exact ⟨hA, hdeg, hbe⟩
-    · rintro ⟨hA, hdeg, hbe⟩
-      have hE : (∑ i, k i) / 2 = numEdges A := by
-        rw [← Finset.sum_congr rfl fun i _ => hdeg i, sum_degree_eq_two_mul_numEdges A hA,
-          Nat.mul_div_cancel_left _ two_pos]
-      refine ⟨⟨⟨fun i j => ?_, hA, hE.symm⟩, hdeg⟩, hdeg, hbe⟩
-      have h1 : A i j ≤ degree A i :=
-        single_le_sum (f := A i) (fun _ _ => Nat.zero_le _) (mem_univ j)
-      have h2 := degree_le_two_mul_numEdges hA i
-      rw [hE]
-      omega
-  have hsum : ∑ A ∈ multigraphsWithDegrees k, microLikelihood A e k b =
-      ∑ A ∈ U, (∏ r, ∏ s with r < s, ((e r s).factorial : ℝ)) *
-          (∏ r, (Nat.doubleFactorial (e r r) : ℝ)) * (∏ i, ((k i).factorial : ℝ)) /
-        ((∏ r, ((rowSum e r).factorial : ℝ)) * adjFactorial A) := by
-    rw [hUdef, Finset.sum_filter]
-    rfl
-  have hQ : (∏ r, ∏ s with r < s, ((e r s).factorial : ℝ)) ≠ 0 :=
-    prod_ne_zero_iff.2 fun r _ => prod_ne_zero_iff.2 fun s _ => by positivity
-  have hD : ∏ r, (Nat.doubleFactorial (e r r) : ℝ) ≠ 0 :=
-    prod_ne_zero_iff.2 fun r _ => by exact_mod_cast (Nat.doubleFactorial_pos _).ne'
-  have hR : ∏ r, ((rowSum e r).factorial : ℝ) ≠ 0 :=
-    prod_ne_zero_iff.2 fun r _ => by positivity
-  have hterm : ∀ A ∈ U, (∏ r, ∏ s with r < s, ((e r s).factorial : ℝ)) *
-        (∏ r, (Nat.doubleFactorial (e r r) : ℝ)) * (∏ i, ((k i).factorial : ℝ)) /
-          ((∏ r, ((rowSum e r).factorial : ℝ)) * adjFactorial A) =
-      (∏ r, ∏ s with r < s, ((e r s).factorial : ℝ)) *
-          (∏ r, (Nat.doubleFactorial (e r r) : ℝ)) / (∏ r, ((rowSum e r).factorial : ℝ)) *
-        ((∏ i, ((k i).factorial : ℝ)) / adjFactorial A) := fun A _ => by
-    rw [mul_div_mul_comm]
-  rw [hsum, sum_congr rfl hterm, ← mul_sum,
-    sum_prod_factorial_div_adjFactorial k b e he hd hk U hU]
-  simp only [rowSum]
-  simp only [rowSum] at hR
-  field_simp
+  set M := multigraphsWithDegrees k
+  set P : (Fin N → Fin N → ℕ) → ℝ := fun A => if A ∈ M then microLikelihood A e k b else 0
+    with hPdef
+  -- `P` on the multigraphs is the library's likelihood
+  have hPG : ∀ G : NetworkScience.Multigraph (Fin N),
+      P G.adj = NetSciSbm.microLikelihood k b e G := by
+    intro G
+    have hG : IsMultigraph G.adj := ⟨G.adj_comm, G.even_adj_self⟩
+    by_cases hM : G.adj ∈ M
+    · simp only [hPdef, hM, ↓reduceIte]
+      rw [microLikelihood_eq_netSciSbm _ hG, NetworkScience.Multigraph.ofAdj_adj]
+    · simp only [hPdef, hM, ↓reduceIte]
+      rw [NetSciSbm.microLikelihood]
+      split_ifs with hc
+      · obtain ⟨hdeg, -⟩ := hc
+        refine absurd ((mem_multigraphsWithDegrees k _).2 ⟨hG, fun i => ?_⟩) hM
+        rw [degree_eq_degree_ofAdj _ hG, NetworkScience.Multigraph.ofAdj_adj, hdeg i]
+      · rfl
+  -- `P` vanishes off the multigraphs
+  have hP0 : ∀ A ∉ Set.range (NetworkScience.Multigraph.adj (V := Fin N)), P A = 0 := by
+    intro A hA
+    simp only [hPdef, ite_eq_right_iff]
+    intro hM
+    exfalso
+    obtain ⟨hAm, -⟩ := (mem_multigraphsWithDegrees k A).1 hM
+    exact hA ⟨NetworkScience.Multigraph.ofAdj A, adj_ofAdj A hAm⟩
+  have hsum : HasSum P 1 :=
+    (NetworkScience.Multigraph.adj_injective.hasSum_iff hP0).1 (by
+      simpa only [Function.comp_def, hPG] using
+        NetSciSbm.hasSum_microLikelihood (k := k) he hd fun r => hk r)
+  have hfin : HasSum P (∑ A ∈ M, P A) :=
+    hasSum_sum_of_ne_finset_zero fun A hA => by simp only [hPdef, hA, ↓reduceIte]
+  rw [hsum.unique hfin]
+  refine sum_congr rfl fun A hA => ?_
+  simp only [hPdef, hA, ↓reduceIte]
 
 /-- **The microcanonical model generates the observed degrees exactly**
 (`zhang2020:micro-exact-degrees`, Section III, after Eq. (33)): `P(A | e, k, b) > 0` only for the
