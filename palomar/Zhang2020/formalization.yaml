@@ -71,8 +71,9 @@ sources:
     relationship: "background"
     note: >-
       Detailed balance and stationarity of the Metropolis-Hastings chain, by Hastings's argument;
-      its convergence by the convergence theorem for finite irreducible aperiodic chains (Doeblin's
-      argument), under the condition that the reverse of each proposed move can be proposed.
+      its convergence by the convergence theorem for finite irreducible aperiodic chains, from the
+      package MarkovChains (Doeblin's contraction), under the condition that the reverse of each
+      proposed move can be proposed.
     author_endorsement: "n/a"
   - title: "Resolution limit in community detection"
     authors:
@@ -248,4 +249,5 @@ acknowledgements: >-
   Mathlib; the libraries of the collection formal-network-science (NetworkScience,
   NetSciCommunityDetection, NetSciSbm), with the counts of pairings of half-edges from the
   formalization of Peixoto (2012) and the Dirichlet integral from the formalization of Peixoto
-  (2014).
+  (2014); the package MarkovChains (lean4-markov-chains), for the convergence of finite Markov
+  chains.

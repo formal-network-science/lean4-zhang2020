@@ -32,6 +32,6 @@ Detailed balance is Hastings's Eq. (4), which he verifies for a general symmetri
 symmetry of `s_ij π_i q_ij`; the proof here splits on which of the two acceptance probabilities of
 the pair `(x, y)` is `1`. Stationarity follows by summing detailed balance over `x`.
 Convergence combines it with the convergence theorem for finite irreducible aperiodic chains
-(`Matrix.tendsto_pow_apply_of_isIrreducible_of_isAperiodic` in `Zhang2020/Basic`): when
+(`External.Feller1968.tendsto_pow_apply`, in [`Feller1968/`](../Feller1968)): when
 `q(x, y) > 0 ↔ q(y, x) > 0` and `π > 0`, the chain has a positive entry wherever the proposal has
 one, so it inherits the proposal's irreducibility and aperiodicity.

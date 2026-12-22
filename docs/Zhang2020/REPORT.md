@@ -20,8 +20,8 @@ Status of the formalization:
   NetSciSbm, which proves them from the counts of pairings of half-edges of King (2004) and Peixoto
   (2012) in NetworkScience.
 - The results that the paper cites in its arguments are proved: the convergence theorem for finite
-  Markov chains, the Metropolis–Hastings chain of Hastings (1970), the Dirichlet integral and
-  Stirling's bounds (Section 2).
+  Markov chains (from the package MarkovChains), the Metropolis–Hastings chain of Hastings (1970),
+  the Dirichlet integral and Stirling's bounds (Section 2).
 - `lake build` succeeds with no `sorry` outside the Challenge. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks every
   declaration of the library: each uses only [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
 - The Challenge ([`palomar/Zhang2020/Challenge.lean`](../../palomar/Zhang2020/Challenge.lean)) states the paper's main results in Mathlib's
@@ -49,7 +49,7 @@ Status of the formalization:
 
 | Result | Where the paper uses it | Source | Theorem | Argument |
 | --- | --- | --- | --- | --- |
-| Convergence of an irreducible aperiodic finite Markov chain to its stationary law | Section III B | Feller (1968), Section XV.7 | [`Matrix.tendsto_pow_apply_of_isIrreducible_of_isAperiodic`](../../Zhang2020/Basic/Probability/MarkovChain/Convergence.lean#L125) | Doeblin's: aperiodicity and irreducibility give a power with all entries at least `δ > 0`, and the spread of each column then contracts by `1 - δ` |
+| Convergence of an irreducible aperiodic finite Markov chain to its stationary law | Section III B | Feller (1968), Section XV.7 | [`External.Feller1968.tendsto_pow_apply`](../../Zhang2020/External/Feller1968/Convergence.lean#L50) | Doeblin's, in the package MarkovChains ([`MarkovChain.tendsto_pow_apply`](https://github.com/vltanh/lean4-markov-chains/blob/0b2fef5ed2b7a675eba63ae77f493dd18f78d25d/MarkovChains/Convergence/Basic.lean#L44)): irreducibility and aperiodicity make the matrix primitive ([`Matrix.isPrimitive_iff_isIrreducible_and_isCircuitGcd_one`](https://github.com/vltanh/lean4-markov-chains/blob/0b2fef5ed2b7a675eba63ae77f493dd18f78d25d/MarkovChains/Period/Basic.lean#L102); the return times to a state form a numerical semigroup, which contains every large number), and some power of a primitive stochastic matrix contracts the vectors of total mass zero |
 | Detailed balance and stationarity of the Metropolis–Hastings chain | Section III B | Hastings (1970), Section 2.2, Eqs. (4) to (6); Metropolis et al. (1953) | [`External.Hastings1970.detailed_balance`](../../Zhang2020/External/Hastings1970/MetropolisHastings.lean#L81), [`External.Hastings1970.mhKernel_stationary`](../../Zhang2020/External/Hastings1970/MetropolisHastings.lean#L103) | a case split on which of the two acceptance probabilities of a pair is `1` (Hastings verifies Eq. (4) for any symmetric `s_ij`) |
 | Convergence of the Metropolis–Hastings chain | Section III B | not in Hastings (1970), who cites Chung (1960) for the ergodic averages and leaves irreducibility to each application (Section 2.2) | [`External.Hastings1970.tendsto_mhKernel_pow`](../../Zhang2020/External/Hastings1970/MetropolisHastings.lean#L129) | the convergence theorem above, with irreducibility and aperiodicity inherited from the proposal when the reverse of each proposed move can be proposed |
 | The normalization of the partition prior, Eq. (22) | Eq. (22) ("see Ref. [24] for a derivation") | Peixoto (2017) | [`Zhang2020.eq22_sum`](../../Zhang2020/Bayes/Priors.lean#L57) | Peixoto's: the labelled partitions with sizes `n` number `N!/∏ n_r!`, the sizes are the `C(N-1, B-1)` compositions of `N` ([`NetSciSbm.sum_surjective_prod_factorial_div`](https://github.com/formal-network-science/lean4-netsci-sbm/blob/967f4399ed0006bd66c94fb46847e32ad3811b14/NetSciSbm/Prior/Partition.lean#L55)), and `B` runs over `1` to `N` |
@@ -624,8 +624,9 @@ graph-tool's stochastic block models).
   and the microcanonical likelihood of Eq. (29) are those of NetSciSbm, the library of the family of
   the stochastic block model ([`dcsbmLikelihood_eq_exp_mul_prod_pow`](../../Zhang2020/PoissonModel.lean#L240), [`thetaPrior_eq_simplexPrior`](../../Zhang2020/Bayes/SimplexPrior.lean#L31),
   [`microLikelihood_eq_netSciSbm`](../../Zhang2020/Bayes/Microcanonical.lean#L206)). The normalization of the degree prior, Eq. (33), is proved here.
-- [`Zhang2020/Basic`](../../Zhang2020/Basic) holds general mathematics that Mathlib lacks: the convergence theorem for finite
-  Markov chains, the Gamma integral of `x^n e^{-ax}`, Stirling's bounds with explicit remainders, the
-  counts of tuples with given sums, and products of summable families over a finite index (its
-  README says where each could go). [`Zhang2020/External/Hastings1970`](../../Zhang2020/External/Hastings1970) holds the
+- [`Zhang2020/Basic`](../../Zhang2020/Basic) holds general mathematics that Mathlib lacks: aperiodic matrices, the Gamma integral
+  of `x^n e^{-ax}`, Stirling's bounds with explicit remainders, the counts of tuples with given sums,
+  and products of summable families over a finite index (its README says where each could go).
+  [`Zhang2020/External/Feller1968`](../../Zhang2020/External/Feller1968) states the convergence theorem for finite irreducible aperiodic Markov chains and
+  proves it from the package MarkovChains; [`Zhang2020/External/Hastings1970`](../../Zhang2020/External/Hastings1970) holds the
   Metropolis–Hastings chain, which other formalizations of samplers can reuse.

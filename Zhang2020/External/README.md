@@ -13,4 +13,5 @@ that repository's theorem (lean4-netsci, docs/CONVENTIONS.md, Sections 4 and 6).
 
 | Source | Results | Used for |
 | --- | --- | --- |
+| [`Feller1968/`](Feller1968) | the convergence of finite irreducible aperiodic Markov chains, from the package MarkovChains | the convergence of the Metropolis–Hastings chain |
 | [`Hastings1970/`](Hastings1970) | the Metropolis–Hastings chain: detailed balance, stationarity, convergence | the inference algorithm of Section III B |

@@ -27,6 +27,13 @@ name = "NetSciSbm"
 git = "https://github.com/formal-network-science/lean4-netsci-sbm"
 rev = "967f4399ed0006bd66c94fb46847e32ad3811b14"
 
+# The theory of finite Markov chains: the convergence of an irreducible aperiodic finite chain to
+# its stationary law, which the Metropolis-Hastings sampler of Section III B uses.
+[[require]]
+name = "MarkovChains"
+git = "https://github.com/vltanh/lean4-markov-chains"
+rev = "0b2fef5ed2b7a675eba63ae77f493dd18f78d25d"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

@@ -81,10 +81,11 @@ except where the paper's step is wrong or has a gap ([the report](docs/Zhang2020
 | Library | Provides |
 | --- | --- |
 | Mathlib | everything the statements use |
-| [`Zhang2020/Basic`](Zhang2020/Basic), [`Zhang2020/External`](Zhang2020/External) | the convergence of finite Markov chains, Stirling's bounds, the counts of tuples with given sums, Hastings (1970) |
+| [`Zhang2020/Basic`](Zhang2020/Basic), [`Zhang2020/External`](Zhang2020/External) | aperiodic matrices, Stirling's bounds, the counts of tuples with given sums, Feller (1968) and Hastings (1970) |
 | NetworkScience | the multigraphs, degrees and block counts that [`Zhang2020/NetworkCore.lean`](Zhang2020/NetworkCore.lean) relates to the paper's; the counts of pairings of half-edges (King 2004; Peixoto 2012); the Dirichlet integral and the Poisson laws |
 | NetSciCommunityDetection | the hub's library, required by the collection's rules |
 | NetSciSbm | the library of the family of the stochastic block model: the factorization of the likelihood of Eq. (1), the prior on `θ` of Eq. (24), the count of the partition prior of Eq. (22) and the microcanonical likelihood of Eq. (29) with its normalization |
+| [lean4-markov-chains](https://github.com/vltanh/lean4-markov-chains) (`MarkovChains`) | the convergence of a primitive finite chain to its stationary law, by Doeblin's contraction, and the primitivity of an irreducible matrix whose circuits have lengths of greatest common divisor `1`: with them, the convergence theorem for finite irreducible aperiodic chains |
 
 ## Palomar
 

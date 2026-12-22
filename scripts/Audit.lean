@@ -9,6 +9,16 @@ public meta import Lean.DocString
 -- paper's definitions under the library's names. Generate the lines of this repository with
 --   { find Zhang2020 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
+import all MarkovChains
+import all MarkovChains.Basic
+import all MarkovChains.Convergence.Basic
+import all MarkovChains.Convergence.Contraction
+import all MarkovChains.LargeNumbers.SecondMoment
+import all MarkovChains.LargeNumbers.TransitionCount
+import all MarkovChains.Period.Basic
+import all MarkovChains.PerronFrobenius.Basic
+import all MarkovChains.Reversible.Basic
+import all MarkovChains.Stationary.Basic
 import all NetworkScience
 import all NetworkScience.Count.Basic
 import all NetworkScience.Count.Configurations
@@ -44,7 +54,7 @@ import all Zhang2020.Basic.Analysis.SpecialFunctions.MulLog
 import all Zhang2020.Basic.Analysis.SpecialFunctions.PowMulExp
 import all Zhang2020.Basic.Combinatorics.FiberSums
 import all Zhang2020.Basic.Combinatorics.Multinomial
-import all Zhang2020.Basic.Probability.MarkovChain.Convergence
+import all Zhang2020.Basic.Probability.MarkovChain.Aperiodic
 import all Zhang2020.Basic.Probability.PoissonPMFReal
 import all Zhang2020.Basic.Topology.InfiniteSumPi
 import all Zhang2020.Bayes.Canonical
@@ -58,6 +68,7 @@ import all Zhang2020.BlockCounts
 import all Zhang2020.Defs
 import all Zhang2020.Empirical
 import all Zhang2020.Equivalence
+import all Zhang2020.External.Feller1968.Convergence
 import all Zhang2020.External.Hastings1970.MetropolisHastings
 import all Zhang2020.Inference
 import all Zhang2020.Model
@@ -112,7 +123,7 @@ namespace Audit
 general, in `Basic/`, and, in a conditional formalization, the propositions assumed as hypotheses.
 The traversal stops at them. -/
 meta def externalResults : List (String × Name) :=
-  [("Markov chain convergence theorem (Feller)", ``Matrix.tendsto_pow_apply_of_isIrreducible_of_isAperiodic),
+  [("Markov chain convergence theorem (Feller)", ``External.Feller1968.tendsto_pow_apply),
    ("Hastings 1970, detailed balance", ``External.Hastings1970.detailed_balance),
    ("Hastings 1970, stationarity", ``External.Hastings1970.mhKernel_stationary),
    ("Hastings 1970, convergence", ``External.Hastings1970.tendsto_mhKernel_pow),
@@ -258,7 +269,8 @@ the paper's library and the Solution) but not the Challenge, or a module of a li
 repository requires. -/
 meta def isLibraryModule (m : Name) : Bool :=
   ((`Zhang2020).isPrefixOf m && m != `Zhang2020.Challenge) || (`NetworkScience).isPrefixOf m ||
-    (`NetSciCommunityDetection).isPrefixOf m || (`NetSciSbm).isPrefixOf m
+    (`NetSciCommunityDetection).isPrefixOf m || (`NetSciSbm).isPrefixOf m ||
+    (`MarkovChains).isPrefixOf m
 
 meta def libraryConstants (env : Environment) : NameSet := Id.run do
   let mut s : NameSet := {}

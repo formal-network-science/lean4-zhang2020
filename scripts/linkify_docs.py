@@ -81,7 +81,8 @@ PRIVATE = ('notes',)
 # that the manifest pins, so build them in full first (`lake build <Library>`), in CI too. Example:
 # {'<Area>': 'https://github.com/<owner>/lean4-<area>/blob/'}.
 LIBRARIES = {'NetworkScience': 'https://github.com/formal-network-science/lean4-netsci/blob/',
-             'NetSciSbm': 'https://github.com/formal-network-science/lean4-netsci-sbm/blob/'}
+             'NetSciSbm': 'https://github.com/formal-network-science/lean4-netsci-sbm/blob/',
+             'MarkovChains': 'https://github.com/vltanh/lean4-markov-chains/blob/'}
 # ---------------------------------------------------------------------------------------------
 
 # A configuration block without LIBRARIES links no library.

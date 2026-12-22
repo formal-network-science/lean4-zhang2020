@@ -1,6 +1,6 @@
 module
 
-public import Zhang2020.Basic.Probability.MarkovChain.Convergence
+public import Zhang2020.External.Feller1968.Convergence
 
 /-! # The Metropolis–Hastings chain
 
@@ -124,7 +124,7 @@ a row-stochastic proposal that is irreducible and aperiodic and can propose the 
 it proposes (`q(x, y) > 0 ↔ q(y, x) > 0`), `(P ^ n) x y` tends to `π y`. The chain has a positive
 entry wherever the proposal has one, so it inherits the proposal's irreducibility and aperiodicity,
 and the convergence theorem for finite chains
-(`Matrix.tendsto_pow_apply_of_isIrreducible_of_isAperiodic`) applies with the stationary `π` of
+(`External.Feller1968.tendsto_pow_apply`) applies with the stationary `π` of
 `mhKernel_stationary`. -/
 theorem tendsto_mhKernel_pow (π : S → ℝ) (hπ : ∀ x, 0 < π x) (hπ1 : ∑ x, π x = 1)
     (q : Matrix S S ℝ) (hq : q ∈ Matrix.rowStochastic ℝ S) (hirr : q.IsIrreducible)
@@ -142,8 +142,7 @@ theorem tendsto_mhKernel_pow (π : S → ℝ) (hπ : ∀ x, 0 < π x) (hπ1 : �
         (div_pos (mul_pos (hπ y) ((hrev x y).1 hxy)) (mul_pos (hπ x) hxy)))
   have hpow := pow_apply_pos_of_pos hq0 hP0 hpos
   -- so it inherits the irreducibility and the aperiodicity of the proposal
-  refine tendsto_pow_apply_of_isIrreducible_of_isAperiodic _ hP ?_ ?_ π (fun x => (hπ x).le) hπ1
-    hstat x y
+  refine External.Feller1968.tendsto_pow_apply _ hP ?_ ?_ π (fun x => (hπ x).le) hπ1 hstat x y
   · refine (isIrreducible_iff_exists_pow_pos hP0).2 fun i j => ?_
     obtain ⟨k, hk, h⟩ := (isIrreducible_iff_exists_pow_pos hq0).1 hirr i j
     exact ⟨k, hk, hpow k i j h⟩

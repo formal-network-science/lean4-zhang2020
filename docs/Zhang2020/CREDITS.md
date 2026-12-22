@@ -86,3 +86,13 @@ results, of the definitions or of the Challenge changed.
 Figures, from the session transcript, from 14:18 PST, when the work's first branch was made, to
 14:51 PST: 0.5 h elapsed; no sub-agents; 94 tool calls; tokens 0.09M output, 0.21M input, 58M cache
 reads; 97 model calls, to `claude-opus-5-5`.
+
+At the request of the same session, the main session then required the package MarkovChains
+([lean4-markov-chains](https://github.com/vltanh/lean4-markov-chains)) and proved from it the
+convergence theorem for finite irreducible aperiodic Markov chains, which [`Zhang2020/Basic/`](../../Zhang2020/Basic) had
+proved by Doeblin's argument. The theorem, with its statement, went to
+[`Zhang2020/External/Feller1968/`](../../Zhang2020/External/Feller1968) as [`External.Feller1968.tendsto_pow_apply`](../../Zhang2020/External/Feller1968/Convergence.lean#L50), and the definition of
+aperiodicity stayed in [`Zhang2020/Basic/`](../../Zhang2020/Basic); no statement of the paper's results, of the definitions or
+of the Challenge changed. Figures, from the session transcript, from 17:41 to 17:48 PST: 0.1 h
+elapsed; no sub-agents; 53 tool calls; tokens 0.05M output, 0.17M input, 7M cache reads; 50 model
+calls, to `claude-opus-5-5`.

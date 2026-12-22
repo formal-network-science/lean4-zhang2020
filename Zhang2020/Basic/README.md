@@ -18,7 +18,7 @@ second repository of the collection needs moves up the tree, to the lowest hub a
 | `Analysis/SpecialFunctions/PowMulExp.lean` | the integrals of `x^n e^{-a x}` over `(0, ∞)`, and against the exponential density of mean `m` | `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` |
 | `Combinatorics/FiberSums.lean` | the tuples with given sums over the fibers of a map | `Mathlib/Algebra/Order/Antidiag/` |
 | `Combinatorics/Multinomial.lean` | the tuples of naturals with a given sum on any finite set (stars and bars), the multinomial theorem with unit weights, the halves of a tuple of even numbers, and the factorials over a set of at most one element | `Mathlib/Algebra/Order/Antidiag/`, `Mathlib/Data/Nat/Choose/Multinomial.lean` |
-| `Probability/MarkovChain/Convergence.lean` | the convergence of the powers of an irreducible aperiodic stochastic matrix to its stationary distribution | `Mathlib/LinearAlgebra/Matrix/Stochastic.lean`, next to `Mathlib/LinearAlgebra/Matrix/Irreducible/` |
+| `Probability/MarkovChain/Aperiodic.lean` | aperiodic matrices: at every index, the lengths of the closed paths of positive entries have greatest common divisor `1` | `Mathlib/LinearAlgebra/Matrix/Irreducible/Defs.lean`, next to the primitive matrices |
 | `Probability/PoissonPMFReal.lean` | the Poisson mass function of a real parameter, and the products of Poisson laws over a finite type: their sum and the mean of a coordinate | `Mathlib/Probability/Distributions/Poisson/` |
 | `Topology/InfiniteSumPi.lean` | the sum over the functions `ι → ℕ` of products of nonnegative summable families | `Mathlib/Topology/Algebra/InfiniteSum/Real.lean` |
 
