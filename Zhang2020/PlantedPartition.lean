@@ -356,7 +356,7 @@ private lemma rate_le (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A) (b : F
           (A i j : ℝ) * (lam (b i) (b j) / mleRates A b c (b i) (b j) - 1) +
         ∑ i, ((A i i / 2 : ℕ) : ℝ) * (lam (b i) (b i) / mleRates A b c (b i) (b i) - 1) =
         (∑ i, ∑ j, (A i j : ℝ) * (lam (b i) (b j) / mleRates A b c (b i) (b j) - 1)) / 2 := by
-      rw [Fin.sum_pairs_split_lt, add_div, Finset.sum_div, Finset.sum_div]
+      rw [Fintype.sum_sum_eq_sum_lt_add, add_div, Finset.sum_div, Finset.sum_div]
       congr 1
       · refine Finset.sum_congr rfl fun i _ => ?_
         rw [Finset.sum_div]
@@ -661,7 +661,7 @@ private lemma hasDerivAt_logsum_update (A : Fin N → Fin N → ℕ) (θ : Fin N
 private lemma cross_deriv_eq (x : Fin B → ℝ) (q : Fin B) :
     ∑ r, ∑ s with r < s, ((if q = r then 1 else 0) * x s + x r * (if q = s then 1 else 0)) =
       ∑ s with s ≠ q, x s := by
-  have h := Fin.sum_pairs_split_lt (fun r s => if q = r then x s else 0)
+  have h := Fintype.sum_sum_eq_sum_lt_add (fun r s => if q = r then x s else 0)
   have h1 : ∑ r, ∑ s, (if q = r then x s else 0) = ∑ s, x s := by
     rw [Finset.sum_comm]
     simp

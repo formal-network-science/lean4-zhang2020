@@ -96,3 +96,14 @@ aperiodicity stayed in [`Zhang2020/Basic/`](../../Zhang2020/Basic); no statement
 of the Challenge changed. Figures, from the session transcript, from 17:41 to 17:48 PST: 0.1 h
 elapsed; no sub-agents; 53 tool calls; tokens 0.05M output, 0.17M input, 7M cache reads; 50 model
 calls, to `claude-opus-5-5`.
+
+When the collection moved to NetworkScience 0.4.0 and NetSciSbm 0.3.0, the same session asked the
+main session to move the formalization to the new pins and to use the general lemmas that NetSciSbm
+gained. It removed from [`Zhang2020/Basic/`](../../Zhang2020/Basic) the integrals against the exponential density, the sum of
+a product of summable families over the functions to `ℕ`, the bounds on `log n!` from Stirling's
+formula and the splitting of a product over the pairs `i < j`, which the library states in the same
+or a more general form, and proved the count of the tuples with a given sum from the library's
+count by multiset coefficients. It also removed a lemma on factorials that nothing used; no
+statement of the paper's results, of the definitions or of the Challenge changed. Figures, from the
+session transcript, from 18:09 to 18:18 PST: 0.2 h elapsed; no sub-agents; 50 tool calls; tokens
+0.04M output, 0.07M input, 12M cache reads; 50 model calls, to `claude-opus-5-5`.

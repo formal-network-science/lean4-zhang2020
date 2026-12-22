@@ -1,7 +1,8 @@
 module
 
 public import Zhang2020.Defs
-public import Zhang2020.Basic.Analysis.SpecialFunctions.LogFactorial
+public import Zhang2020.Basic.Analysis.SpecialFunctions.LogChoose
+public import NetSciSbm.ForMathlib.Analysis.LogFactorial
 public import Zhang2020.Basic.Analysis.SpecialFunctions.MulLog
 public import Mathlib.Data.Nat.Choose.Cast
 
@@ -116,7 +117,8 @@ theorem stirlingRem_bounds (x : ℕ) :
 /-- `(ln x)/2 ≤ r(x) ≤ (ln x)/2 + 1` for `x ≥ 1`. -/
 private theorem stirlingRem_bounds_of_one_le {x : ℕ} (hx : 1 ≤ x) :
     Real.log x / 2 ≤ stirlingRem x ∧ stirlingRem x ≤ Real.log x / 2 + 1 := by
-  obtain ⟨h1, h2⟩ := Stirling.log_factorial_sub_mem (show x ≠ 0 by omega)
+  have h1 := Stirling.le_log_factorial_stirling (show x ≠ 0 by omega)
+  have h2 := Stirling.log_factorial_le_stirling (show x ≠ 0 by omega)
   have : 0 ≤ Real.log (2 * Real.pi) := Real.log_nonneg (by nlinarith [Real.two_le_pi])
   exact ⟨by unfold stirlingRem; linarith, by unfold stirlingRem; linarith⟩
 

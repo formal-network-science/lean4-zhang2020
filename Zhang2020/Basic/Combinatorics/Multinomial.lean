@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+import NetSciSbm.ForMathlib.Combinatorics.MethodOfTypes
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.FieldSimp
@@ -13,20 +14,18 @@ The tuples `x` supported on a finite set `s` with sum `n` number `C(#s + n - 1, 
 bars, `Finset.card_piAntidiag_nat`), and the multinomial theorem with unit weights normalizes the
 uniform multinomial law: `∑_{∑ x = n} n! / (|s|^n ∏_i x_i!) = 1`
 (`Finset.sum_piAntidiag_factorial_div_eq_one`). A tuple of even numbers sums to twice the sum of
-its halves, and over a set of at most one element the product of the factorials is the factorial of
-the sum. -/
+its halves. -/
 
 @[expose] public section
 
 open Finset
 
 /-- **Stars and bars**: the tuples `x` supported on `s` with `∑_{i ∈ s} x i = n` number
-`C(#s + n - 1, n)`. -/
+`C(#s + n - 1, n)`, the multiset coefficient `((#s, n))` of
+`Finset.card_piAntidiag_nat_eq_multichoose`. -/
 theorem Finset.card_piAntidiag_nat {ι : Type*} [DecidableEq ι] (s : Finset ι) (n : ℕ) :
     #(piAntidiag s n) = (#s + n - 1).choose n := by
-  have h := card_finsuppAntidiag_nat_eq_choose (s := s) n
-  rw [finsuppAntidiag, card_map, card_attach] at h
-  exact h
+  rw [card_piAntidiag_nat_eq_multichoose, Nat.multichoose_eq]
 
 /-- For `d` with even entries, `∑_r d_r = 2 ∑_r d_r / 2`. -/
 theorem Finset.sum_eq_two_mul_sum_div_two_of_even {ι : Type*} [Fintype ι] {d : ι → ℕ}
@@ -64,11 +63,3 @@ theorem Fintype.sum_piAntidiag_factorial_div_eq_one {ι : Type*} [Fintype ι] [D
     ∑ x ∈ piAntidiag (univ : Finset ι) n,
       (n.factorial : ℝ) / ((Fintype.card ι : ℝ) ^ n * ∏ i, ((x i).factorial : ℝ)) = 1 :=
   Finset.sum_piAntidiag_factorial_div_eq_one univ n hc
-
-/-- Over a set of at most one element, the product of the factorials is the factorial of the sum. -/
-theorem Finset.prod_factorial_of_card_le_one {ι : Type*} {s : Finset ι} (hs : #s ≤ 1) (k : ι → ℕ) :
-    ∏ i ∈ s, ((k i).factorial : ℝ) = ((∑ i ∈ s, k i).factorial : ℝ) := by
-  rcases s.eq_empty_or_nonempty with h | ⟨a, ha⟩
-  · simp [h]
-  · have : s = {a} := eq_singleton_iff_unique_mem.2 ⟨ha, fun x hx => card_le_one.1 hs x hx a ha⟩
-    simp [this]

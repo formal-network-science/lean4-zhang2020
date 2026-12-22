@@ -133,7 +133,7 @@ private theorem sum_sum_ite_eq_two_mul_sum_lt (A : Fin N → Fin N → ℕ) (hA 
     ∑ i, ∑ j, (if b i = b j then A i j else 0) =
       2 * (∑ i, ∑ j with i < j, (if b i = b j then A i j else 0) + ∑ i, A i i / 2) := by
   obtain ⟨hsymm, heven⟩ := hA
-  rw [Fin.sum_pairs_split_lt]
+  rw [Fintype.sum_sum_eq_sum_lt_add]
   have h1 : ∀ i j, (if b i = b j then A i j else 0) + (if b j = b i then A j i else 0) =
       2 * (if b i = b j then A i j else 0) := by
     intro i j

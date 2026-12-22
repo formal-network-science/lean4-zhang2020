@@ -2,7 +2,7 @@ module
 
 public import Zhang2020.Bayes.Priors
 public import Zhang2020.BlockCounts
-public import Zhang2020.Basic.Analysis.SpecialFunctions.PowMulExp
+public import NetSciSbm.ForMathlib.MeasureTheory.ExpDensity
 public import Zhang2020.Bayes.SimplexPrior
 
 /-! # Section III: the marginal likelihood of the canonical planted partition model

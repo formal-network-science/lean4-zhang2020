@@ -2,7 +2,7 @@ module
 
 public import Zhang2020.PlantedPartition
 public import Zhang2020.BlockCounts
-public import Zhang2020.Basic.Analysis.SpecialFunctions.PowMulExp
+public import NetSciSbm.ForMathlib.MeasureTheory.ExpDensity
 public import Zhang2020.Bayes.SimplexPrior
 public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.MeasureTheory.Integral.Bochner.Set

@@ -1,7 +1,7 @@
 module
 
 public import NetworkScience.ForMathlib.Probability.Poisson
-public import Zhang2020.Basic.Topology.InfiniteSumPi
+public import NetSciSbm.ForMathlib.Topology.HasSumPi
 
 /-! # Products of Poisson mass functions
 
@@ -35,7 +35,7 @@ theorem hasSum_prod_poissonPMFReal {ι : Type*} [Fintype ι] (m : ι → ℝ) (h
 theorem hasSum_mul_prod_poissonPMFReal {ι : Type*} [Fintype ι] [DecidableEq ι] (m : ι → ℝ)
     (hm : ∀ i, 0 ≤ m i) (q : ι) :
     HasSum (fun g : ι → ℕ => (g q : ℝ) * ∏ i, poissonPMFReal (m i) (g i)) (m q) := by
-  have H := hasSum_pi_prod_of_nonneg
+  have H := hasSum_pi_prod_of_nonneg (X := fun _ => ℕ)
     (fun i n => if i = q then (n : ℝ) * poissonPMFReal (m i) n else poissonPMFReal (m i) n)
     (fun i => if i = q then m i else 1)
     (fun i n => by

@@ -2,7 +2,7 @@ module
 
 public import Zhang2020.Bayes.Microcanonical
 public import Zhang2020.BlockCounts
-public import Zhang2020.Basic.Analysis.SpecialFunctions.PowMulExp
+public import NetSciSbm.ForMathlib.MeasureTheory.ExpDensity
 public import Zhang2020.Bayes.SimplexPrior
 public import Zhang2020.Bayes.Counting
 
@@ -92,7 +92,7 @@ private lemma exponent_eq (lam : Fin B → ℝ) (ω : ℝ) (θ : Fin N → ℝ) 
 private lemma theta_part {A : Fin N → Fin N → ℕ} (hA : IsMultigraph A) (θ : Fin N → ℝ) :
     (∏ i, ∏ j with i < j, (θ i * θ j) ^ A i j) * ∏ i, θ i ^ A i i = ∏ i, θ i ^ degree A i := by
   simp only [degree, ← prod_pow_eq_pow_sum]
-  rw [Fin.prod_pairs_split_lt (fun i j => θ i ^ A i j)]
+  rw [Fintype.prod_prod_eq_prod_lt_mul (fun i j => θ i ^ A i j)]
   congr 1
   refine prod_congr rfl fun i _ => prod_congr rfl fun j _ => ?_
   rw [mul_pow, hA.1 j i]

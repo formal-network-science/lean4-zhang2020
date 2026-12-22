@@ -151,7 +151,7 @@ theorem dcsbmMean_linear {B : ℕ} (f : (Fin N → Fin N → ℕ) → ℝ) (W : 
   have hA : ∀ A : {A : Fin N → Fin N → ℕ // IsMultigraph A},
       f A.1 = ∑ p, w p * (multigraphCoord A.1 p : ℝ) := by
     rintro ⟨A, hsym, hev⟩
-    rw [hf A ⟨hsym, hev⟩, Fin.sum_pairs_split_lt]
+    rw [hf A ⟨hsym, hev⟩, Fintype.sum_sum_eq_sum_lt_add]
     have : ∑ p, w p * (multigraphCoord A p : ℝ) =
         (∑ i, ∑ j with i < j, (W i j + W j i) * (A i j : ℝ)) +
           ∑ i, 2 * W i i * ((A i i / 2 : ℕ) : ℝ) := by
@@ -173,7 +173,7 @@ theorem dcsbmMean_linear {B : ℕ} (f : (Fin N → Fin N → ℕ) → ℝ) (W : 
   unfold dcsbmMean
   simp_rw [hA]
   rw [(hasSum_linear_mul_dcsbmLikelihood lam hlam θ hθ b w).tsum_eq,
-    Fin.sum_pairs_split_lt (fun i j => W i j * (θ i * θ j * lam (b i) (b j)))]
+    Fintype.sum_sum_eq_sum_lt_add (fun i j => W i j * (θ i * θ j * lam (b i) (b j)))]
   have : ∑ p, w p * coordMean lam θ b p =
       (∑ i, ∑ j with i < j, (W i j + W j i) * (θ i * θ j * lam (b i) (b j))) +
         ∑ i, 2 * W i i * (θ i ^ 2 * lam (b i) (b i) / 2) := by
@@ -215,7 +215,7 @@ theorem dcsbm_exponent_eq_sum_thetaHat {B : ℕ} (lam : Fin B → Fin B → ℝ)
     (θ : Fin N → ℝ) (b : Fin N → Fin B) :
     ∑ i, ∑ j with i < j, θ i * θ j * lam (b i) (b j) + ∑ i, θ i ^ 2 * lam (b i) (b i) / 2 =
       (∑ r, ∑ s, lam r s * thetaHat θ b r * thetaHat θ b s) / 2 := by
-  rw [← sum_sum_theta_mul_eq_sum_sum_thetaHat, Fin.sum_pairs_split_lt, add_div, Finset.sum_div,
+  rw [← sum_sum_theta_mul_eq_sum_sum_thetaHat, Fintype.sum_sum_eq_sum_lt_add, add_div, Finset.sum_div,
       Finset.sum_div]
   congr 1
   · refine Finset.sum_congr rfl fun i _ => ?_
@@ -275,7 +275,7 @@ theorem sum_ppRates_mul (lin lout : ℝ) (q : Fin B) (x : Fin B → ℝ) :
 theorem sum_sum_ppRates_mul_thetaHat (lin lout : ℝ) (θ : Fin N → ℝ) (b : Fin N → Fin B) :
     ∑ r, ∑ s, ppRates lin lout r s * thetaHat θ b r * thetaHat θ b s =
       lin * thetaHatSq θ b + 2 * (lout * thetaHatCross θ b) := by
-  rw [Fin.sum_pairs_split_lt, thetaHatSq, thetaHatCross, add_comm, Finset.mul_sum, Finset.mul_sum,
+  rw [Fintype.sum_sum_eq_sum_lt_add, thetaHatSq, thetaHatCross, add_comm, Finset.mul_sum, Finset.mul_sum,
     Finset.mul_sum]
   congr 1
   · refine Finset.sum_congr rfl fun r _ => ?_
@@ -292,7 +292,7 @@ theorem thetaHatCross_eq_sum_sum (θ : Fin N → ℝ) (b : Fin N → Fin B) :
     thetaHatCross θ b = ∑ i, ∑ j with i < j, (if b i = b j then 0 else θ i * θ j) := by
   have h1 := sum_sum_ppRates_mul_thetaHat 0 1 θ b
   rw [← sum_sum_theta_mul_eq_sum_sum_thetaHat] at h1
-  rw [Fin.sum_pairs_split_lt] at h1
+  rw [Fintype.sum_sum_eq_sum_lt_add] at h1
   simp only [ppRates, zero_mul, zero_add, one_mul] at h1
   have h2 : ∀ i j, θ i * θ j * (if b i = b j then (0 : ℝ) else 1) +
       θ j * θ i * (if b j = b i then 0 else 1) = 2 * (if b i = b j then 0 else θ i * θ j) := by

@@ -1,6 +1,6 @@
 module
 
-public import NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
+public import NetSciSbm.ForMathlib.Algebra.OrderedPairs
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Order.Interval.Finset.Fin
@@ -8,9 +8,8 @@ public import Mathlib.Tactic.LinearCombination
 
 /-! # The pairs `i < j` of `Fin n`
 
-A product over all pairs of `Fin n` is the product over the pairs `i < j` of `f i j * f j i` times
-the diagonal (`Fin.prod_pairs_split_lt`, from `Fin.prod_pairs_split`); a symmetric function sums
-to its diagonal plus twice its sum over the pairs `i < j` (`Fin.sum_pairs_symm`), and
+A symmetric function on the pairs of `Fin n` sums to its diagonal plus twice its sum over the pairs
+`i < j` (`Fin.sum_pairs_symm`, from `Fintype.sum_sum_eq_sum_lt_add`), and
 `∑_{r<s} c_r c_s = ((∑ c)² - ∑ c²)/2` (`Fin.sum_pairs_lt_mul`). The pairs `r < s` of `Fin B` are
 `C(B, 2)`, and index the products over them as a subtype. For a map `b : Fin N → Fin B`, the pairs
 of indices with `b i = b j` are the pairs in a common fiber, and
@@ -20,22 +19,12 @@ of indices with `b i = b j` are the pairs in a common fiber, and
 
 open Finset
 
-/-- A product over all pairs of `Fin n` is the product over the pairs `i < j` of `f i j * f j i`,
-times the product over the diagonal. -/
-@[to_additive /-- A sum over all pairs of `Fin n` is the sum over the pairs `i < j` of
-`f i j + f j i`, plus the sum over the diagonal. -/]
-theorem Fin.prod_pairs_split_lt {n : ℕ} {M : Type*} [CommMonoid M] (f : Fin n → Fin n → M) :
-    ∏ i, ∏ j, f i j = (∏ i, ∏ j with i < j, (f i j * f j i)) * ∏ i, f i i := by
-  rw [Fin.prod_pairs_split]
-  congr 1
-  simp_rw [Finset.prod_mul_distrib]
-
 /-- A symmetric function on the pairs of `Fin n` sums to its diagonal plus twice its sum over the
 pairs `i < j`. -/
 theorem Fin.sum_pairs_symm {R : Type*} [CommSemiring R] {n : ℕ} (M : Fin n → Fin n → R)
     (hM : ∀ i j, M i j = M j i) :
     ∑ i, ∑ j, M i j = ∑ i, M i i + 2 * ∑ i, ∑ j with i < j, M i j := by
-  rw [Fin.sum_pairs_split_lt, add_comm, mul_sum]
+  rw [Fintype.sum_sum_eq_sum_lt_add, add_comm, mul_sum]
   congr 1
   refine sum_congr rfl fun i _ => ?_
   rw [mul_sum]
@@ -53,7 +42,7 @@ theorem Fin.sum_pairs_lt_mul {n : ℕ} (c : Fin n → ℝ) :
 /-- A constant summed over the pairs `r < s` of `Fin B` is `B (B - 1) / 2` times the constant. -/
 theorem Fin.sum_pairs_lt_const {B : ℕ} (x : ℝ) :
     ∑ r : Fin B, ∑ s with r < s, x = B * (B - 1) / 2 * x := by
-  have h := Fin.sum_pairs_split_lt (fun (_ _ : Fin B) => x)
+  have h := Fintype.sum_sum_eq_sum_lt_add (fun (_ _ : Fin B) => x)
   have h1 : ∑ _r : Fin B, ∑ _s : Fin B, x = B * B * x := by simp; ring
   have h2 : ∑ _r : Fin B, x = B * x := by simp
   have h3 : ∑ r : Fin B, ∑ s with r < s, (x + x) = 2 * ∑ r : Fin B, ∑ s with r < s, x := by
