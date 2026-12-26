@@ -2,6 +2,7 @@ module
 
 public import Zhang2020.Bayes.Microcanonical
 public import Zhang2020.BlockCounts
+public import NetSciSbm.Blocks.Move
 
 /-! # Section III: the change of the posterior when a node moves
 
@@ -29,79 +30,30 @@ noncomputable def moveTerm (B ein eout er es nr ns : ℕ) : ℝ :=
     ((nr - 1).factorial * nr.factorial / (er + nr - 1).factorial) *
     ((ns - 1).factorial * ns.factorial / (es + ns - 1).factorial)
 
-/-- Moving node `i` to group `s` changes a weighted count of the nodes of group `t` by the weight
-of `i`: `W'(t) + [b_i = t] w_i = W(t) + [s = t] w_i`. -/
-private lemma sum_fiber_update (b : Fin N → Fin B) (i : Fin N) (s : Fin B) (w : Fin N → ℕ)
-    (t : Fin B) :
-    ∑ x with Function.update b i s x = t, w x + (if b i = t then w i else 0) =
-      ∑ x with b x = t, w x + (if s = t then w i else 0) := by
-  rw [Finset.sum_filter, Finset.sum_filter, ← Finset.add_sum_erase _ _ (mem_univ i),
-    ← Finset.add_sum_erase _ _ (mem_univ i), Function.update_self]
-  have h : ∑ x ∈ univ.erase i, (if Function.update b i s x = t then w x else 0) =
-      ∑ x ∈ univ.erase i, (if b x = t then w x else 0) :=
-    Finset.sum_congr rfl fun x hx => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hx)]
-  rw [h]
-  ring
-
 /-- `n'_t + [b_i = t] = n_t + [s = t]`. -/
 private lemma groupSize_update (b : Fin N → Fin B) (i : Fin N) (s t : Fin B) :
     groupSize (Function.update b i s) t + (if b i = t then 1 else 0) =
-      groupSize b t + (if s = t then 1 else 0) := by
-  have h := sum_fiber_update b i s (fun _ => 1) t
-  simp only [Finset.sum_const, smul_eq_mul, mul_one] at h
-  exact h
+      groupSize b t + (if s = t then 1 else 0) :=
+  NetworkScience.blockSize_update_add b i s t
 
 /-- `e'_t + [b_i = t] k_i = e_t + [s = t] k_i`. -/
 private lemma blockDegree_update (A : Fin N → Fin N → ℕ) (b : Fin N → Fin B) (i : Fin N)
     (s t : Fin B) :
     blockDegree A (Function.update b i s) t + (if b i = t then degree A i else 0) =
       blockDegree A b t + (if s = t then degree A i else 0) :=
-  sum_fiber_update b i s (degree A) t
+  NetworkScience.sum_filter_update_add b i s t (degree A)
 
 /-- Moving node `i` to group `s`, with `b'` the new partition:
-`∑_xy A_xy δ_{b'_x,b'_y} + 2 k_{i→b_i} = ∑_xy A_xy δ_{b_x,b_y} + 2 k_{i→s}`, since only the terms
-of row and column `i` change. -/
-private lemma sumSame_update (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A)
+`∑_r e'_rr + 2 k_{i→b_i} = ∑_r e_rr + 2 k_{i→s}`, since only the edges of `i` change groups. -/
+private lemma sum_blockEdges_self_update (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A)
     (b : Fin N → Fin B) (i : Fin N) (s : Fin B) :
-    ∑ x, ∑ y, (if Function.update b i s x = Function.update b i s y then A x y else 0) +
-        2 * edgesTo A b i (b i) =
-      ∑ x, ∑ y, (if b x = b y then A x y else 0) + 2 * edgesTo A b i s := by
-  -- the edges of `i` to the other nodes of group `t`, from its row and from its column
-  have hg : ∀ t, ∑ x, ∑ y, ((if x = i ∧ y ≠ i ∧ b y = t then A x y else 0) +
-      (if y = i ∧ x ≠ i ∧ b x = t then A x y else 0)) = 2 * edgesTo A b i t := by
-    intro t
-    have h1 : ∑ x, ∑ y, (if x = i ∧ y ≠ i ∧ b y = t then A x y else 0) = edgesTo A b i t := by
-      rw [Fintype.sum_eq_single i, edgesTo, Finset.sum_filter]
-      · simp
-      · intro x hx
-        exact Finset.sum_eq_zero fun y _ => ite_eq_right fun h => hx h.1
-    have h2 : ∑ x, ∑ y, (if y = i ∧ x ≠ i ∧ b x = t then A x y else 0) = edgesTo A b i t := by
-      rw [edgesTo, Finset.sum_filter]
-      refine Finset.sum_congr rfl fun x _ => ?_
-      rw [Fintype.sum_eq_single i]
-      · simp [hA.1 x i]
-      · intro y hy
-        exact ite_eq_right fun h => hy h.1
-    simp only [Finset.sum_add_distrib]
-    rw [h1, h2]
-    ring
-  rw [← hg, ← hg, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun y _ => ?_
-  clear hg hA
-  by_cases hx : x = i <;> by_cases hy : y = i
-  · subst hx hy
-    simp
-  · subst hx
-    simp only [Function.update_self, Function.update_of_ne hy, true_and, ne_eq, hy,
-      not_false_eq_true, false_and, ite_false, add_zero]
-    grind
-  · subst hy
-    simp only [Function.update_self, Function.update_of_ne hx, true_and, ne_eq, hx,
-      not_false_eq_true, false_and, ite_false, zero_add]
-    grind
-  · simp [hx, hy]
+    ∑ r, blockEdges A (Function.update b i s) r r + 2 * edgesTo A b i (b i) =
+      ∑ r, blockEdges A b r r + 2 * edgesTo A b i s := by
+  have h := NetworkScience.Multigraph.Directed.sum_blockEdges_self_update_add ⟨A⟩ b i s
+  rw [NetworkScience.Multigraph.Directed.edgesFromBlock_eq_edgesToBlock hA.1, ← two_mul,
+    ← two_mul] at h
+  simp only [blockEdges_eq_blockEdges_directed]
+  exact h
 
 /-- The rearrangement of `P(A | b) P(b)` (Eqs. (37) and (22)) into `moveTerm` at the groups `r` and
 `s`, the factors `(n_t-1)! n_t! / (e_t+n_t-1)!` of the other groups, and the factors that do not
@@ -179,8 +131,9 @@ theorem local_move (A : Fin N → Fin N → ℕ) (hA : IsMultigraph A) (b : Fin 
     rw [ite_eq_right (Ne.symm h1), ite_eq_right (Ne.symm h2)] at h
     omega
   -- `e_in` and `e_out` after the move, with `e_in + e_out = E` (Eq. (6))
-  have hsame := sumSame_update A hA b i s
-  rw [sum_sum_ite_eq_two_mul_edgesIn A hA (Function.update b i s),
+  have hsame := sum_blockEdges_self_update A hA b i s
+  rw [sum_blockEdges_self_eq_sum_sum_ite, sum_blockEdges_self_eq_sum_sum_ite,
+      sum_sum_ite_eq_two_mul_edgesIn A hA (Function.update b i s),
       sum_sum_ite_eq_two_mul_edgesIn A hA b] at hsame
   have hin : edgesIn A (Function.update b i s) =
       edgesIn A b + edgesTo A b i s - edgesTo A b i (b i) := by

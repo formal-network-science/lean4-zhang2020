@@ -1,19 +1,16 @@
 module
 
 public import NetSciSbm.ForMathlib.Algebra.OrderedPairs
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Tactic.LinearCombination
 
 /-! # The pairs `i < j` of `Fin n`
 
 A symmetric function on the pairs of `Fin n` sums to its diagonal plus twice its sum over the pairs
 `i < j` (`Fin.sum_pairs_symm`, from `Fintype.sum_sum_eq_sum_lt_add`), and
-`∑_{r<s} c_r c_s = ((∑ c)² - ∑ c²)/2` (`Fin.sum_pairs_lt_mul`). The pairs `r < s` of `Fin B` are
-`C(B, 2)`, and index the products over them as a subtype. For a map `b : Fin N → Fin B`, the pairs
-of indices with `b i = b j` are the pairs in a common fiber, and
-`∑_r (∑_{b i = r} x_i)² = ∑_{i, j} [b i = b j] x_i x_j`. -/
+`∑_{r<s} c_r c_s = ((∑ c)² - ∑ c²)/2` (`Fin.sum_pairs_lt_mul`). For a map `b : Fin N → Fin B`,
+`∑_r (∑_{b i = r} x_i)² = ∑_{i, j} [b i = b j] x_i x_j`. The number of the pairs `i < j`, and the
+products over them as a subtype, are in NetworkScience (`Fintype.card_subtype_fst_lt_snd`,
+`Fintype.prod_lt_eq_prod_subtype`). -/
 
 @[expose] public section
 
@@ -54,52 +51,10 @@ theorem Fin.sum_pairs_lt_const {B : ℕ} (x : ℝ) :
   rw [h1, h3, h2] at h
   linear_combination (-1 / 2 : ℝ) * h
 
-/-- The pairs `r < s` of `Fin B` are `C(B, 2)`. -/
-theorem Fin.sum_card_filter_lt (B : ℕ) : ∑ r : Fin B, #{s | r < s} = B.choose 2 := by
-  simp_rw [filter_lt_eq_Ioi, Fin.card_Ioi]
-  rw [Fin.sum_univ_eq_sum_range (fun i => B - 1 - i), sum_range_reflect (fun i => i) B,
-    sum_range_id, Nat.choose_two_right]
-
-/-- A product over the pairs `r < s` of `Fin B` is a product over the subtype of these pairs. -/
-@[to_additive /-- A sum over the pairs `r < s` of `Fin B` is a sum over the subtype of these
-pairs. -/]
-theorem Fin.prod_pairs_lt_eq_prod_subtype {B : ℕ} {M : Type*} [CommMonoid M]
-    (g : Fin B → Fin B → M) :
-    ∏ r, ∏ s with r < s, g r s = ∏ p : {p : Fin B × Fin B // p.1 < p.2}, g p.1.1 p.1.2 := by
-  rw [← prod_subtype (univ.filter fun p : Fin B × Fin B => p.1 < p.2) (by simp)
-    (fun p => g p.1 p.2), prod_filter, ← univ_product_univ, prod_product]
-  exact prod_congr rfl fun r _ => by rw [prod_filter]
-
-/-- The subtype of the pairs `r < s` of `Fin B` has `C(B, 2)` elements. -/
-theorem Fin.card_pairs_lt (B : ℕ) : Fintype.card {p : Fin B × Fin B // p.1 < p.2} = B.choose 2 := by
-  rw [← Fin.sum_card_filter_lt, Fintype.card_eq_sum_ones,
-      ← Fin.sum_pairs_lt_eq_sum_subtype (fun _ _ => 1)]
-  simp
-
-/-- The pairs of indices with `b i = b j`, grouped by the common value of `b`. -/
-theorem Fin.sum_pairs_same_group {N B : ℕ} {M : Type*} [AddCommMonoid M] (b : Fin N → Fin B)
-    (f : Fin N → Fin N → M) :
-    ∑ r, ∑ i, ∑ j, (if b i = r ∧ b j = r then f i j else 0) =
-      ∑ i, ∑ j, if b i = b j then f i j else 0 := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  by_cases h : b i = b j
-  · rw [Finset.sum_eq_single (b i)]
-    · simp [h]
-    · intro r _ hr
-      simp [Ne.symm hr]
-    · simp
-  · simp only [h, ite_false]
-    refine Finset.sum_eq_zero fun r _ => ?_
-    have : ¬ (b i = r ∧ b j = r) := fun hr => h (hr.1.trans hr.2.symm)
-    simp [this]
-
 /-- `∑_r (∑_{b i = r} x_i)² = ∑_{i, j} [b i = b j] x_i x_j`. -/
 theorem Fin.sum_sq_sum_fiberwise {N B : ℕ} (b : Fin N → Fin B) (x : Fin N → ℝ) :
     ∑ r, (∑ i with b i = r, x i) ^ 2 = ∑ i, ∑ j, if b i = b j then x i * x j else 0 := by
-  rw [← Fin.sum_pairs_same_group]
+  rw [← Fintype.sum_sum_sum_ite_and_eq]
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [sq, Finset.sum_filter, Finset.sum_mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_

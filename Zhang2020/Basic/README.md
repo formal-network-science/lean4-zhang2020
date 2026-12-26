@@ -13,7 +13,7 @@ second repository of the collection needs moves up the tree, to the lowest hub a
 
 | Module | Contents | Home in Mathlib |
 | --- | --- | --- |
-| `Algebra/BigOperators/FinPairsLt.lean` | a symmetric double sum as its diagonal plus twice its sum over `i < j`; `∑_{r<s} c_r c_s`; the `C(n, 2)` pairs `r < s` and the products over them as a subtype; the pairs in a common fiber of a map, and the squares of the sums over the fibers | `Mathlib/Algebra/BigOperators/Fin.lean` |
+| `Algebra/BigOperators/FinPairsLt.lean` | a symmetric double sum as its diagonal plus twice its sum over `i < j`; `∑_{r<s} c_r c_s`; the squares of the sums over the fibers of a map | `Mathlib/Algebra/BigOperators/Fin.lean` |
 | `Analysis/SpecialFunctions/LogAsymptotics.lean` | eventual bounds at infinity: `N / log N` above any constant, `P + Q log log N ≤ δ log N`, `R + S log N ≤ δ N` | `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`, `Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean` |
 | `Analysis/SpecialFunctions/LogChoose.lean` | `log C(a, b)` through log factorials | `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean` |
 | `Analysis/SpecialFunctions/MulLog.lean` | the derivative of `f log f`, and elementary bounds on `x log x`, on `log B - log (B - 1)` and on `log 2`, `log 3` | `Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean` |
@@ -24,9 +24,10 @@ second repository of the collection needs moves up the tree, to the lowest hub a
 
 The general lemmas that other papers of the collection also use are in lean4-netsci's
 `NetworkScience/ForMathlib/`: the Poisson laws, Poisson splitting, sums over the pairs of `Fin n`,
-the pairings of a finite set and the Dirichlet law; and those that the papers of the stochastic block
+the sums and products over the pairs `i < j` of a finite linear order, the pairings of a finite set and the Dirichlet law; and those that the papers of the stochastic block
 model share are in lean4-netsci-sbm's `NetSciSbm/ForMathlib/`: the compositions of `n` into
 positive parts, the Dirichlet integral over any finite index type, the integrals of `x^n e^{-a x}`
 against the exponential density, the sum of a product over a finite product of types, the bounds on
-`log n!` from Stirling's formula, the multiset coefficients and the products over the ordered pairs
-of a finite linear order.
+`log n!` from Stirling's formula, the multiset coefficients, the products over the unordered
+pairs of a finite linear order, the sums over the pairs in a common fiber of a map and the
+Metropolis–Hastings kernel.

@@ -73,7 +73,7 @@ theorem sum_blockMatrices_eq (B ein eout : ℕ) (g : (GroupPairs B → ℕ) → 
     obtain ⟨-, hsym, heven, hin, hout⟩ := mem_filter.1 he
     simp only [mem_product, mem_piAntidiag, mem_univ, implies_true, and_true]
     refine ⟨hin, ?_⟩
-    rw [← hout, Fin.sum_pairs_lt_eq_sum_subtype (fun r s => e r s)]
+    rw [← hout, Fintype.sum_lt_eq_sum_subtype (fun r s => e r s)]
   · rintro ⟨h, x⟩ hx
     simp only [mem_product, mem_piAntidiag, mem_univ, implies_true, and_true] at hx
     obtain ⟨hh, hx⟩ := hx
@@ -103,7 +103,7 @@ theorem sum_blockMatrices_eq (B ein eout : ℕ) (g : (GroupPairs B → ℕ) → 
       exact even_two_mul _
     · simp_rw [hdiag, Nat.mul_div_cancel_left _ two_pos]
       exact hh
-    · rw [Fin.sum_pairs_lt_eq_sum_subtype (fun r s => assembleBlockMatrix h x r s)]
+    · rw [Fintype.sum_lt_eq_sum_subtype (fun r s => assembleBlockMatrix h x r s)]
       simp_rw [hup]
       exact hx
   · intro e he
@@ -134,7 +134,7 @@ theorem sum_blockMatrices_prior (hB : 1 ≤ B) (ein eout : ℕ) (hout : B = 1 �
   have hch : ((B + ein - 1).choose ein : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.2 (Nat.choose_pos (by omega)).ne'
   have hc : (Fintype.card (GroupPairs B) : ℝ) ^ eout ≠ 0 := by
-    rw [Fin.card_pairs_lt]
+    rw [Fintype.card_subtype_fst_lt_snd, Fintype.card_fin]
     rcases (show B = 1 ∨ 2 ≤ B by omega) with h | h
     · rw [hout h, pow_zero]
       exact one_ne_zero
@@ -146,8 +146,8 @@ theorem sum_blockMatrices_prior (hB : 1 ≤ B) (ein eout : ℕ) (hout : B = 1 �
         ∏ r, ∏ s with r < s, ((e r s).factorial : ℝ)) * (1 / ((B + ein - 1).choose ein : ℝ)) =
       g (fun p => e p.1.1 p.1.2) * (1 / ((B + ein - 1).choose ein : ℝ)) := by
     intro e _
-    rw [hg, Fin.prod_pairs_lt_eq_prod_subtype (fun r s => ((e r s).factorial : ℝ)),
-        Fin.card_pairs_lt]
+    rw [hg, Fintype.prod_lt_eq_prod_subtype (fun r s => ((e r s).factorial : ℝ)),
+        Fintype.card_subtype_fst_lt_snd, Fintype.card_fin]
   rw [sum_congr rfl hterm, ← sum_mul, sum_blockMatrices_eq B ein eout g, hg,
     Fintype.sum_piAntidiag_factorial_div_eq_one eout hc, mul_one, mul_one_div_cancel hch]
 

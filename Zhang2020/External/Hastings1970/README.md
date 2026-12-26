@@ -29,8 +29,9 @@ the target is the posterior, which is positive.
 ## The argument
 
 Detailed balance is Hastings's Eq. (4), which he verifies for a general symmetric `s_ij` from the
-symmetry of `s_ij π_i q_ij`; the proof here splits on which of the two acceptance probabilities of
-the pair `(x, y)` is `1`. Stationarity follows by summing detailed balance over `x`.
+symmetry of `s_ij π_i q_ij`; for `x ≠ y` both sides are `min(π(x) q(x, y), π(y) q(y, x))`.
+Stationarity follows by summing detailed balance over `x`. Both are proved in NetSciSbm
+(`ProbabilityTheory.MetropolisHastings`), for proposals whose rows sum to at most `1`.
 Convergence combines it with the convergence theorem for finite irreducible aperiodic chains
 (`External.Feller1968.tendsto_pow_apply`, in [`Feller1968/`](../Feller1968)): when
 `q(x, y) > 0 ↔ q(y, x) > 0` and `π > 0`, the chain has a positive entry wherever the proposal has

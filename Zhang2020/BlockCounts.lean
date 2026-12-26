@@ -3,6 +3,7 @@ module
 public import Zhang2020.Model
 public import Zhang2020.Basic.Algebra.BigOperators.FinPairsLt
 public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+public import NetworkScience.Multigraph.Directed
 
 /-! # The block counts of a multigraph
 
@@ -54,6 +55,13 @@ theorem cast_adjFactorial_pos (A : Fin N → Fin N → ℕ) : 0 < (adjFactorial 
 
 /-! ### The block counts -/
 
+/-- `e_rs` is the block count of the directed multigraph with `A_ij` edges from `i` to `j`, whose
+identities hold for any matrix `A`. -/
+theorem blockEdges_eq_blockEdges_directed (A : Fin N → Fin N → ℕ) (b : Fin N → Fin B)
+    (r s : Fin B) :
+    blockEdges A b r s = (⟨A⟩ : NetworkScience.Multigraph.Directed (Fin N)).blockEdges b r s :=
+  (NetworkScience.Multigraph.Directed.blockEdges_eq_sum_ite ⟨A⟩ b r s).symm
+
 /-- `e_rs = e_sr` for a symmetric `A`. -/
 theorem blockEdges_comm {A : Fin N → Fin N → ℕ} (hA : ∀ i j, A i j = A j i)
     (b : Fin N → Fin B) (r s : Fin B) : blockEdges A b r s = blockEdges A b s r := by
@@ -74,29 +82,14 @@ theorem even_blockEdges_self {A : Fin N → Fin N → ℕ} (hA : IsMultigraph A)
 
 /-- `∑_r e_rr = ∑_ij A_ij δ_{b_i,b_j}`. -/
 theorem sum_blockEdges_self_eq_sum_sum_ite (A : Fin N → Fin N → ℕ) (b : Fin N → Fin B) :
-    ∑ r, blockEdges A b r r = ∑ i, ∑ j, (if b i = b j then A i j else 0) := by
-  unfold blockEdges
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  by_cases h : b i = b j
-  · rw [ite_eq_left h, ← h]
-    simp
-  · rw [ite_eq_right h]
-    exact Finset.sum_eq_zero fun r _ => ite_eq_right fun hr => h (hr.1.trans hr.2.symm)
+    ∑ r, blockEdges A b r r = ∑ i, ∑ j, (if b i = b j then A i j else 0) :=
+  Fintype.sum_sum_sum_ite_and_eq b A
 
 /-- `∑_s e_rs = e_r`. -/
 theorem sum_blockEdges_eq_blockDegree (A : Fin N → Fin N → ℕ) (b : Fin N → Fin B) (r : Fin B) :
     ∑ s, blockEdges A b r s = blockDegree A b r := by
-  unfold blockEdges blockDegree degree
-  rw [Finset.sum_comm, Finset.sum_filter]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  split_ifs with h
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    simp [h]
-  · exact Finset.sum_eq_zero fun s _ => Finset.sum_eq_zero fun j _ => ite_eq_right fun hr => h hr.1
+  simp only [blockEdges_eq_blockEdges_directed]
+  exact NetworkScience.Multigraph.Directed.blockOutDegree_eq_sum ⟨A⟩ b r
 
 /-- `∑_r e_r = ∑_i k_i`. -/
 theorem sum_blockDegree_eq_sum_degree (A : Fin N → Fin N → ℕ) (b : Fin N → Fin B) :
@@ -279,7 +272,9 @@ theorem thetaHatSq_eq_of_thetaHat_eq_one {θ : Fin N → ℝ} {b : Fin N → Fin
 theorem thetaHatCross_eq_of_thetaHat_eq_one {θ : Fin N → ℝ} {b : Fin N → Fin B}
     (h1 : ∀ r, thetaHat θ b r = 1) : thetaHatCross θ b = B.choose 2 := by
   simp only [thetaHatCross, h1, mul_one, sum_const, nsmul_eq_mul]
-  rw [← Fin.sum_card_filter_lt B]
+  have h := Fintype.sum_card_filter_lt (Fin B)
+  rw [Fintype.card_fin] at h
+  rw [← h]
   push_cast
   rfl
 
@@ -293,7 +288,7 @@ theorem modularity_eq_sum_blockEdges (γ : ℝ) (A : Fin N → Fin N → ℕ) (b
   have hin : ∑ r, (blockEdges A b r r : ℝ) =
       ∑ i, ∑ j, if b i = b j then (A i j : ℝ) else 0 := by
     simp only [blockEdges, Nat.cast_sum, Nat.cast_ite, Nat.cast_zero]
-    exact Fin.sum_pairs_same_group b _
+    exact Fintype.sum_sum_sum_ite_and_eq b _
   have hsq : ∑ r, (blockDegree A b r : ℝ) ^ 2 =
       ∑ i, ∑ j, if b i = b j then (degree A i : ℝ) * degree A j else 0 := by
     simp only [blockDegree, Nat.cast_sum]
@@ -312,8 +307,6 @@ theorem modularity_eq_edgesIn (γ : ℝ) (A : Fin N → Fin N → ℕ) (hA : IsM
   rw [modularity_eq_sum_blockEdges]
   congr 3
   have h := sum_sum_ite_eq_two_mul_edgesIn A hA b
-  have hin : ∑ r, blockEdges A b r r = ∑ i, ∑ j, (if b i = b j then A i j else 0) :=
-    Fin.sum_pairs_same_group b A
-  exact_mod_cast hin.trans h
+  exact_mod_cast (sum_blockEdges_self_eq_sum_sum_ite A b).trans h
 
 end Zhang2020

@@ -23,30 +23,10 @@ theorem blockEdges_comp {K : ℕ} (A : Fin N → Fin N → ℕ) (b : Fin N → F
     (g : Fin B → Fin K) (R S : Fin K) :
     blockEdges A (fun i => g (b i)) R S =
       ∑ r, ∑ s, if g r = R ∧ g s = S then blockEdges A b r s else 0 := by
-  unfold blockEdges
-  have hpt : ∀ i j, (if g (b i) = R ∧ g (b j) = S then A i j else 0) =
-      ∑ r, ∑ s, (if g r = R ∧ g s = S then (if b i = r ∧ b j = s then A i j else 0) else 0) := by
-    intro i j
-    rw [Finset.sum_eq_single (b i), Finset.sum_eq_single (b j)]
-    · simp
-    · intro s _ hs; simp [Ne.symm hs]
-    · simp
-    · intro r _ hr; exact Finset.sum_eq_zero fun s _ => by simp [Ne.symm hr]
-    · simp
-  simp_rw [hpt]
-  have hin : ∀ r s, (if g r = R ∧ g s = S then
-      ∑ i, ∑ j, (if b i = r ∧ b j = s then A i j else 0) else 0) =
-      ∑ i, ∑ j, (if g r = R ∧ g s = S then (if b i = r ∧ b j = s then A i j else 0) else 0) := by
-    intro r s; split_ifs <;> simp
-  simp_rw [hin]
-  set F : Fin N → Fin N → Fin B → Fin B → ℕ := fun i j r s =>
-    if g r = R ∧ g s = S then (if b i = r ∧ b j = s then A i j else 0) else 0 with hF
-  calc ∑ i, ∑ j, ∑ r, ∑ s, F i j r s = ∑ i, ∑ r, ∑ j, ∑ s, F i j r s :=
-        Finset.sum_congr rfl fun i _ => Finset.sum_comm
-    _ = ∑ r, ∑ i, ∑ j, ∑ s, F i j r s := Finset.sum_comm
-    _ = ∑ r, ∑ i, ∑ s, ∑ j, F i j r s :=
-        Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun i _ => Finset.sum_comm
-    _ = ∑ r, ∑ s, ∑ i, ∑ j, F i j r s := Finset.sum_congr rfl fun r _ => Finset.sum_comm
+  simp only [blockEdges_eq_blockEdges_directed]
+  exact (NetworkScience.Multigraph.Directed.blockEdges_comp ⟨A⟩ b g R S).trans
+    (NetworkScience.Multigraph.Directed.blockEdges_eq_sum_ite
+      (NetworkScience.Multigraph.Directed.quotient ⟨A⟩ b) g R S)
 
 /-- A sum over `Fin (2K)` restricted to `r / 2 = R` has the two terms `2R` and `2R + 1`. -/
 private theorem sum_fiber_two {K : ℕ} (hB : B = 2 * K) (R : ℕ) (hR : R < K) (h : Fin B → ℕ) :

@@ -36,7 +36,7 @@ theorem prod_multigraphIndex {M : Type*} [CommMonoid M] (G : Fin N → Fin N →
       (∏ i, ∏ j with i < j, G i j) * ∏ i, H i := by
   rw [Fintype.prod_sum_type]
   simp only [Sum.elim_inl, Sum.elim_inr]
-  rw [← Fin.prod_pairs_lt_eq_prod_subtype G]
+  rw [← Fintype.prod_lt_eq_prod_subtype G]
 
 /-- The coordinates of a multigraph: `A i j` for the pair `i < j`, and the number `A i i / 2` of
 self-loops at `i`. -/
